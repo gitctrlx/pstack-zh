@@ -63,7 +63,7 @@ function pickWinner(entries: NonEmpty<string>): string {
 }
 ```
 
-当一个普通的 `T[]` 到达时，用守卫收窄一次。事实随后在类型中旅行：
+收到普通的 `T[]` 时，用类型守卫收窄一次即可。此后，类型本身就能表明数组非空：
 
 ```ts
 const isNonEmpty = <T>(arr: T[]): arr is NonEmpty<T> => arr.length > 0;
@@ -95,7 +95,7 @@ type TimeRange = { start: Date; durationMs: number };
 const sum = (xs: number[]) => xs.reduce((a, b) => a + b, 0); // [] is 0, fine
 ```
 
-当宽松类型在一个使用点强迫说谎时才强化。迹象是 `!`、`arr[0] as T`，和一个「should never happen」的 throw：
+只有当类型过于宽泛，迫使调用方做出不实断言时，才收紧类型。典型迹象包括 `!`、`arr[0] as T`，以及在「should never happen」的分支里抛出异常：
 
 ```ts
 // Don't: partiality smuggled past the compiler

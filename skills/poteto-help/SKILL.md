@@ -65,7 +65,7 @@ pstack 为 Cursor 而建，它也能用 `/plugin marketplace add cursor/plugins`
 
 | 用户想要 | Skill |
 |---|---|
-| 严谨地做任何非平凡任务 | [`/poteto-mode`](../poteto-mode/SKILL.md) |
+| 严谨地做任何复杂任务 | [`/poteto-mode`](../poteto-mode/SKILL.md) |
 | 在 agent 开始之前，确认它理解了他们的目标和问题 | [`/in-your-own-words`](../in-your-own-words/SKILL.md) |
 | 发送前把提示词改写得更深、而不是更大：顶尖专业人士会补充什么、他们的原材料和方法、以及一个外部检查。它返回提示词，不做任务本身 | [`/sharpen`](../sharpen/SKILL.md) |
 | 学会他们正在构建的东西的专家词汇，包括从相邻领域借来的词，每个引用来源都核查过，并用这些词重写他们的描述 | [`/reframe`](../reframe/SKILL.md) |
@@ -80,10 +80,10 @@ pstack 为 Cursor 而建，它也能用 `/plugin marketplace add cursor/plugins`
 | 拿到对同一份简报的多次尝试，合并成最好的一个 | [`/arena`](../arena/SKILL.md) |
 | 作为云 agent，对切片跑并行检查，或让 worker 竞速 | [`/swarm`](../swarm/SKILL.md) |
 | 让不同模型审查一个 diff 并试图攻破它 | [`/interrogate`](../interrogate/SKILL.md) |
-| 当存在便宜的本地测试时，测试优先地修 bug | [`/tdd`](../tdd/SKILL.md) |
+| 当存在低成本的本地测试时，测试优先地修 bug | [`/tdd`](../tdd/SKILL.md) |
 | 对 `.ts` 或 `.tsx` 工作应用 TypeScript 规则 | [`/typescript-best-practices`](../typescript-best-practices/SKILL.md) |
 | 审查前剥掉注释，用一个没写过它们的审查者 | [`/no-comments`](../no-comments/SKILL.md) |
-| 把 AI 痕迹从散文里清掉 | [`/unslop`](../unslop/SKILL.md) |
+| 把 AI 痕迹从文字说明里清掉 | [`/unslop`](../unslop/SKILL.md) |
 | 按标准写文档、RFC、README、PR 描述或提交消息 | [`/technical-writing`](../technical-writing/SKILL.md) |
 | 用通俗的话再听一遍上一条回复 | [`/bro`](../bro/SKILL.md) |
 | 给 agent 一个脚本化的方式驱动 app 并证明行为 | [`/create-verification-skill`](../create-verification-skill/SKILL.md) |
@@ -98,7 +98,7 @@ pstack 为 Cursor 而建，它也能用 `/plugin marketplace add cursor/plugins`
 | 把他们自己的工作习惯变成一个个人模式 skill | [`/automate-me`](../automate-me/SKILL.md) |
 | 把一个已完成任务的教训变成 skill 编辑 | [`/reflect`](../reflect/SKILL.md) |
 | 阻止 agent 在这个仓库里重复同样的错误 | [`/correct`](../correct/SKILL.md) |
-| 审计面向 agent 的散文，用代码和检查替换可执行的规则，并通过盲化消融修剪其余部分 | [`/no-prose`](../no-prose/SKILL.md) |
+| 审计面向 agent 的文字说明，用代码和检查替换可执行的规则，并通过盲化消融修剪其余部分 | [`/no-prose`](../no-prose/SKILL.md) |
 | 建一个按钮能通过 webhook 唤醒 Grok Bot 的页面 | [`/make-bot-ui`](../make-bot-ui/SKILL.md) |
 | 在 pstack 里找到方向 | `/poteto-help` |
 
@@ -111,7 +111,7 @@ pstack 为 Cursor 而建，它也能用 `/plugin marketplace add cursor/plugins`
 - `/interrogate` 审查 diff。`/blast-radius` 寻找 diff 之外的破坏，并证明那个让改动安全的关键事实。
 - `/recall` 跨最近的聊天重建上下文。`/ketchup` 只覆盖这个聊天自用户上一条消息以来的部分。恢复某个特定聊天或分支是 Session pickup 剧本。
 - `/figure-it-out` 设计一次严谨的运行。Autonomous run 剧本把一个任务驱动到完成条件。
-- `/correct` 从反复出现的 agent 错误出发并编码修复。`/no-prose` 自上而下审计现有文档、规则和 skill，删除通不过盲化消融的散文。
+- `/correct` 从反复出现的 agent 错误出发并编码修复。`/no-prose` 自上而下审计现有文档、规则和 skill，删除通不过盲化消融的文字说明。
 
 不在 pstack 里：
 
@@ -147,7 +147,7 @@ pstack 没有规划 skill。Cursor 的 Plan Mode 与它并行工作。对于跨�
 | 一个 skill 没有自己加载 | 只有 `/setup-pstack` 会从用户的话里加载。其他的在用户输入它们时、或 `/poteto-mode` 运行它们时加载，而它并不运行每个 skill。 |
 | 并行 agent 互相覆盖 | 给每个 agent 自己的 worktree，或把它们作为云 agent 运行，每个都有自己的机器。 |
 | 一次过夜运行动了但什么都没完成 | `/loop` 需要一个能通过或失败的检查，不是一个时长。见[指南第 7 页](../../docs/guide/07-overnight.md)。 |
-| 回复凭一次绿色构建声称成功 | 要求真实的命令、流程、存储值或 profile。那是 prove-it-works 原则。 |
+| 回复仅凭构建通过就宣告任务完成 | 要求真实的命令、流程、存储值或 profile。那是 prove-it-works 原则。 |
 
 对于一次漂移的运行，[`references/prompting.md`](references/prompting.md) 有一行的 steering 语句。[指南第 10 页](../../docs/guide/10-recipes-and-pitfalls.md) 有更多陷阱和值得复制的配方。
 

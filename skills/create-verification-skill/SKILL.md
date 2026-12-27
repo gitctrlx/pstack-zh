@@ -14,7 +14,7 @@ disable-model-invocation: true
 
 - **界面（Surface）：** 用户实际触摸什么？Web UI、CLI/TUI、桌面 app、API、移动 app、库？一个仓库可以有好几个；选主要的，并记下其余的。
 - **运行（Run）：** app 在本地如何启动？优先仓库自己记录的 dev 命令（package 脚本、Makefile、README 快速开始）。记下端口、环境变量、种子数据、auth。
-- **驱动（Drive）：** agent 如何以编程方式与它交互？先用现有 harness——Playwright/Cypress spec、expect 脚本、PTY helper、可 curl 的端点、调试端口。只有然后才选通用配方：web 和 Electron 用浏览器/CDP，CLI/TUI 用 tmux/PTY harness，服务用纯 HTTP。
+- **驱动（Drive）：** agent 如何以编程方式与它交互？先用现有 harness——Playwright/Cypress spec、expect 脚本、PTY helper、可 curl 的端点、调试端口。到这一步才选通用配方：web 和 Electron 用浏览器/CDP，CLI/TUI 用 tmux/PTY harness，服务用纯 HTTP。
 - **观察（Observe）：** 能捕获什么证据？截图、终端记录、响应体、日志、退出码、DB 状态。
 - **隔离（Isolate）：** 两个实例能并排运行吗（端口、数据目录、profile）？如果不能，在生成的 skill 里说明：拒绝双重驱动一个共享实例，胜过弄坏用户的会话。
 

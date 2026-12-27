@@ -108,7 +108,7 @@ keep going until done
 /poteto-mode new task. figure out why the cache entry survives logout. don't change any code yet.
 ```
 
-"new task" 告诉 `/poteto-mode` 重新匹配，而不是继续之前的剧本。"don't change any code yet" 把这个任务钉在 Investigation 上。没有这两句话，一个进行到一半 Feature 的 mode 往往会把你的问题当作下一个 feature 步骤。
+"new task" 告诉 `/poteto-mode` 重新匹配，而不是继续之前的剧本。"don't change any code yet" 明确指定该任务采用 Investigation 剧本。没有这两句话，一个进行到一半 Feature 的 mode 往往会把你的问题当作下一个 feature 步骤。
 
 ## 给并行工作它自己的机器
 

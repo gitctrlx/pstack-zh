@@ -16,7 +16,7 @@
 /poteto-mode add a --json flag. text output stays byte-identical. verify both forms.
 ```
 
-一个重构提示词在结构移动之前先钉住行为：
+一个重构提示词在结构移动之前先用测试固定现有行为：
 
 ```text
 /poteto-mode move parsing into one module, zero behavior change. record the current output first and prove it's unchanged after.
@@ -28,7 +28,7 @@
 /poteto-mode startup takes 1.8s on this fixture. trace it, fix the measured cause, show me before and after.
 ```
 
-这些各自路由到它的剧本（[Bug fix](../../skills/poteto-mode/playbooks/bug-fix.md)、[Feature](../../skills/poteto-mode/playbooks/feature.md)、[Refactoring](../../skills/poteto-mode/playbooks/refactoring.md)、[Perf issue](../../skills/poteto-mode/playbooks/perf-issue.md)），剧本会补上你没打的步骤：修复前先复现、实现前先点名数据形状、重构前先钉住行为、优化前先 profile。
+这些各自路由到它的剧本（[Bug fix](../../skills/poteto-mode/playbooks/bug-fix.md)、[Feature](../../skills/poteto-mode/playbooks/feature.md)、[Refactoring](../../skills/poteto-mode/playbooks/refactoring.md)、[Perf issue](../../skills/poteto-mode/playbooks/perf-issue.md)），剧本会补上你没打的步骤：修复前先复现、实现前先点名数据形状、重构前先用测试固定现有行为、优化前先 profile。
 
 对于一个数字的持续改进，有 [Hillclimb 剧本](../../skills/poteto-mode/playbooks/hillclimb.md)。给它指标、目标和尝试次数下限，它就用一套冻结的测量 harness 一次一个假设地循环。它保留胜利，回退其他一切。
 
@@ -42,7 +42,7 @@
 
 ## 用 `/tdd` 先写失败测试
 
-当一个 bug 有便宜的本地测试路径时，整个提示词可以只有两个词：
+当一个 bug 有低成本的本地测试路径时，整个提示词可以只有两个词：
 
 ```text
 /tdd implement
@@ -58,7 +58,7 @@
 
 [Opening a PR 剧本](../../skills/poteto-mode/playbooks/opening-a-pr.md)在每次提交前对 diff 运行 `/deslop`，poteto-mode 对 PR 描述和提交正文应用 [`/unslop`](../../skills/unslop/SKILL.md)。`/deslop` 随 `cursor-team-kit` 插件发布，不在 pstack 里。如果你没有它，用平实的话要求同样的结果：删除叙述性注释、无支撑的守卫、死的兼容路径和无关编辑。
 
-对于散文，`/unslop` 接受一个目标和你有的任何额外规则：
+对于文字说明，`/unslop` 接受一个目标和你有的任何额外规则：
 
 ```text
 /unslop the readme changes, no emdashes
@@ -76,7 +76,7 @@
 
 [`/no-comments`](../../skills/no-comments/SKILL.md) 派生 [Comment Sicko](../../agents/comment-sicko.md)，一个只读审查者，带着一份短的保留清单：许可头、公共 API 上的文档注释、解释代码无法解释之事的链接、由你无法重塑的外部依赖强加的行为。其余一切都走。你自己代码里的意外得不到这样的放行。注释会以一个重构标记的形式回来，`/no-comments` 在根因处修复它接受的标记。当一条注释声称一个约束，「do not remove」，skill 会提议把这个主张编码为一个类型、测试或 lint。无论哪种，注释都会被删掉。
 
-分工值得记清楚。`/deslop` 把 slop 从代码里清掉，`/unslop` 把它从散文里清掉，`/no-comments` 把注释交给一个没写过它们的审查者。
+分工值得记清楚。`/deslop` 把 slop 从代码里清掉，`/unslop` 把它从文字说明里清掉，`/no-comments` 把注释交给一个没写过它们的审查者。
 
 **陷阱：** 清理不是可选的抛光。一个带着叙述性注释和防御性死重的 diff，在审查者看来就是未完成的，而那些额外的代码正是下一个 bug 藏身之处。如果 diff 感觉注水了，在提交前说 `deslop it`，而不是等审查指出它之后。
 

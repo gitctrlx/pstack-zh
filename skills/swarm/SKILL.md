@@ -1,6 +1,6 @@
 ---
 name: swarm
-description: "扇出 N 个并行 worker，排空它们，并返回一份报告。用于 /swarm、'swarm this'，或并行覆盖、竞赛、gauntlet 和探索。"
+description: "并行启动 N 个 worker，收集完所有结果后汇总成一份报告。用于 /swarm、'swarm this'，或并行覆盖、竞赛、gauntlet 和探索。"
 disable-model-invocation: true
 ---
 
@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 ## 开始
 
-在启动任何东西之前，打开一个 todolist，每个阶段一个条目。
+开始前先建一份待办清单，每个阶段一个条目。
 
 1. Frame
 2. Fan out

@@ -53,7 +53,7 @@ disable-model-invocation: true
 
 ## 不让句子有两种读法（Global English）
 
-- 把「only」和「not」这样的词放在它们改变的词旁边。
+- 让「only」「not」等词紧挨着它们修饰的词。
 - 拆开长的名词串。
 - 让每个「it」「they」和「this」指向一个明显的事物。永远不要用「this」或「which」指向整个从句。
 - 不要丢动词，或显示结构的小词，比如「that」。

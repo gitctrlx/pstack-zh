@@ -1,16 +1,16 @@
 # pstack
 
-我是 [poteto](https://x.com/poteto)。我不是什么总裁或 CEO，但我在 Meta、Netflix 和 Cursor 处理过数百万行代码。我也在 React 核心团队，帮忙构建和维护 React Compiler。
+我是 [poteto](https://x.com/poteto)。我不是什么总裁或 CEO，不过我在 Meta、Netflix 和 Cursor 都曾参与开发规模达数百万行的代码库。我也是 React 核心团队的成员，参与开发和维护 React Compiler。
 
-越来越多人觉得 AI 写了太多 slop 代码。我同意。我不想像一支二十人的 slop 艺术家团队那样交付。没有质量的吞吐量不是我追求的目标。想快，先做深。
+越来越多人觉得 AI 写出了太多粗制滥造的代码（slop）。我也这么想。我可不想像二十个人一起糊弄差事那样交付代码。光有产量、没有质量，毫无意义。想做得快，先把问题吃透。
 
-**pstack 是我的答案。** 这就是我每天在 Cursor 交付高质量代码用的同一套 skill。它把 Cursor 变成一支真正的工程团队。目标不是最大化代码行数，恰恰相反。pstack 帮你写更少、但质量更高的代码。
+**pstack 是我给出的答案。** 这套 skill 就是我每天在 Cursor 交付高质量代码时用的工具。它让 Cursor 像一支真正的工程团队那样工作。代码行数越多越好？恰恰相反。pstack 帮你写更少、质量更高的代码。
 
-**pstack 给你无畏并行。** 当你能把一个 agent 做深、信任它写出好的、可验证的代码时，你就能真正有信心地并行。用 `poteto-mode` 启动多个 agent，相信它们会把严谨的工程原则用到工作里。
+**有了 pstack，你就能放心地并行工作。** 先让一个 agent 把问题研究透，确认它能写出优质、可验证的代码，你才有底气并行推进多个任务。用 `poteto-mode` 同时启动多个 agent，就可以相信它们会在各自的工作中遵循严谨的工程原则。
 
-**Cursor 给你两全其美。** 每个前沿模型都有长处和短处。用 pstack 可以搭配任何模型。事实上，我的很多 skill 用多模型工作流来发挥每个模型的独特长处。
+**Cursor 让你兼取各家所长。** 每个前沿模型都有自己的长处和短板。pstack 可以搭配任何模型。事实上，我的很多 skill 会在同一工作流里使用多个模型，让它们各展所长。
 
-fork 它。改进它。把它变成你的。欢迎 PR！
+欢迎 fork，继续改进，打造适合自己的版本。也欢迎提交 PR！
 
 ## 安装
 
@@ -31,7 +31,7 @@ Claude Code 对第三方 marketplace 默认关闭自动更新，所以 pstack �
 
 Claude Code 会给插件命令和 agent 加前缀，所以 `/poteto-mode` 是 `/pstack:poteto-mode`。[Claude Code 适配器](./docs/harness/claude-code.md)映射了其余每个 Cursor 名称。在 Claude Code 里，`/pstack:setup-pstack` 把你的模型选择写到 `~/.claude/rules/pstack-models.md`，而需要 Cursor 专有功能（比如 bugbot 或 automations）的步骤会被跳过，并附一行说明。
 
-Claude Code 安装的是 pstack 的生成副本，包括这份 readme 和指南，来自仓库根目录的 [`harness/pstack/`](https://github.com/cursor/plugins/tree/main/harness/pstack)。你改了 pstack 之后，在仓库根目录运行 `node scripts/generate-pstack-harness-trees.mjs` 并提交结果。生成副本过期时 CI 会失败。
+Claude Code 安装的是上游仓库根目录下自动生成的 [`harness/pstack/`](https://github.com/cursor/plugins/tree/main/harness/pstack) 副本，其中包括这份 README 和指南。如果你在上游仓库修改了 pstack，请在仓库根目录运行 `node scripts/generate-pstack-harness-trees.mjs` 并提交生成结果。副本未同步会导致 CI 失败。
 
 ## 快速开始
 
@@ -42,7 +42,7 @@ Claude Code 安装的是 pstack 的生成副本，包括这份 readme 和指南�
 
 第一次来？[pstack 指南](./docs/guide/README.md)带你走完第一个真实任务，从安装和写提示词到验证和过夜运行。卡住了，或者不确定哪个 skill 合适？问 [`/poteto-help`](./skills/poteto-help/SKILL.md)。
 
-就这样。其他 skill 都是看场景用的，mode skill 会在需要时替你调用它们。开箱默认下，代码委派（feature、refactoring、bug fix、perf、hillclimb）、文稿和判断都走 xhigh 的 opus 5.5，没有任何角色跑在 xhigh 以上。在评审面板之外，fable 5.2 只在你点名时、或同一份 brief 的两次 opus 5.5 运行都失败后才运行。默认面板是 fable 5.2 / opus 5.5 / gemini 4 neon。[`/setup-pstack`](./skills/setup-pstack/SKILL.md)可以改其中任何一项。
+其余 skill 按需使用，模式对应的 skill 会在需要时自动调用它们。默认情况下，代码任务（功能开发、重构、修复缺陷、性能优化和迭代调优）、文稿撰写和判断都交给 Opus 5.5，推理强度为 xhigh。所有角色的推理强度都不会超过 xhigh。除评审小组外，Fable 5.2 只在你明确指定它，或 Opus 5.5 按同一份任务说明尝试两次都失败后才会启用。默认评审小组由 Fable 5.2、Opus 5.5 和 Gemini 4 Neon 组成。这些配置都可以通过 [`/setup-pstack`](./skills/setup-pstack/SKILL.md) 调整。
 
 ## 用法
 
@@ -125,7 +125,7 @@ morning.
 
 | skill | 何时用 |
 |---|---|
-| [`/poteto-mode`](./skills/poteto-mode/SKILL.md) | 任何非平凡任务的默认入口。 |
+| [`/poteto-mode`](./skills/poteto-mode/SKILL.md) | 任何复杂任务的默认入口。 |
 | [`/poteto-help`](./skills/poteto-help/SKILL.md) | 你刚接触 pstack，或不确定哪个 skill、剧本或原则合适。弄清你想做什么，回答那一部分，并递给你一条可以输入的提示词。只在你输入 `/poteto-help` 时运行。 |
 | [`/in-your-own-words`](./skills/in-your-own-words/SKILL.md) | 你想让 agent 在开始前复述你的目标和问题。只在你输入 `/in-your-own-words` 时运行。 |
 | [`/sharpen`](./skills/sharpen/SKILL.md) | 你想在发送前把一条提示词变深、而不是变大：顶尖专业人士会做而你没要求的、他们会从什么原材料出发、他们的方法和工具，以及一个结果正确的外部检查。交回重写后的提示词，它会要求 agent 对任何能用实验定夺的选择做原型，并把产品和偏好选择留给你。不做任务本身。只在你输入 `/sharpen` 时运行。 |
@@ -145,9 +145,9 @@ morning.
 | [`/setup-pstack`](./skills/setup-pstack/SKILL.md) | 你想选 pstack 每个角色用哪些模型。检测你的模型并写一条配置规则。 |
 | [`/reflect`](./skills/reflect/SKILL.md) | 一个长任务落地了，你想把配方沉淀为一次 skill 编辑。 |
 | [`/correct`](./skills/correct/SKILL.md) | 你老是在为同样的错误纠正 agent。挖掘历史找错误类别，在能奏效的最高层级修复每一个（架构，然后类型、lint 和 CI，然后测试，文档最后），并维护一张把每条规则与执行它的东西配对的表。 |
-| [`/no-prose`](./skills/no-prose/SKILL.md) | 你想砍掉面向 agent 的 markdown 膨胀。清点文档、规则和 skill，用代码、类型、lint 或测试替换可执行的声明，删除死掉的散文，并丢弃未能通过盲测消融的存活文本。 |
+| [`/no-prose`](./skills/no-prose/SKILL.md) | 想精简写给 agent 的 Markdown 时使用。它会清点文档、规则和 skill，把可自动执行的要求落实到代码、类型、lint 或测试里。删除多余说明后，再用盲法消融实验筛掉其余无效内容。 |
 | [`/teach`](./skills/teach/SKILL.md) | 你想真正理解一个改动或子系统，而不只是被总结。运行 how + why，编织出一份大白话讲解，逐图构建。 |
-| [`/tdd`](./skills/tdd/SKILL.md) | 你在修一个 bug 且有一条便宜的本地测试路径。先写失败的测试，再写修复。 |
+| [`/tdd`](./skills/tdd/SKILL.md) | 你在修一个 bug 且有一条低成本的本地测试路径。先写失败的测试，再写修复。 |
 | [`/benchmark-checklist`](./skills/benchmark-checklist/SKILL.md) | 你跑了一个基准或测了一个加速或回归。在你报告或据此行动前审查这个数字（限制因素、调优、错误、重复运行、端到端相关性）。 |
 | [`/no-comments`](./skills/no-comments/SKILL.md) | 在评审前剥掉注释；spawn Comment Sicko，修复被接受的发现，为声称的约束提供编码方案。 |
 | [`/typescript-best-practices`](./skills/typescript-best-practices/SKILL.md) | 你在读或编辑 TypeScript。把类型系统纪律原则落到语法上。 |
@@ -282,7 +282,7 @@ Cursor 已经有一个很好的 plan mode，与 pstack 配合得很好。但就�
 
 模型也是可配置的。输入 [`/setup-pstack`](./skills/setup-pstack/SKILL.md)。它检测你能访问的模型，并写一条小的始终应用的规则，把每个角色（代码、判断、评审面板）映射到一个模型。每个 skill 都读它，并在规则缺席时回退到合理的默认值，所以你只覆盖你想覆盖的。
 
-当默认值改变时，一条在改变前写的规则仍会钉住旧默认值，直到你再次运行 `/setup-pstack`。那次运行替换它认得的旧默认值，并保留任何其他模型与默认值不同的角色。要丢弃一个它不认得的钉子，先删除那个角色的行或文件。
+默认值更新后，已有规则仍会沿用旧值。再次运行 `/setup-pstack` 时，它会更新能识别的旧默认值，保留其他与默认值不同的角色模型配置。要取消无法识别的固定设置，请先删除该角色对应的行或整个规则文件。
 
 ## automations
 

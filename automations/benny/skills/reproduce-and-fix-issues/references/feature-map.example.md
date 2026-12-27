@@ -4,13 +4,13 @@
 
 把这个文件复制到 `.cursor/automations/benny/` 之外，例如 `.cursor/benny/feature-map.md`，并把 `control.feature_map_path` 设为副本。包刷新不得覆盖它。
 
-## 每功能模板
+## 单个功能的模板
 
 ### `<feature name>`
 
 `<one-line user-visible purpose>`
 
-#### 用户如何到达那里
+#### 用户如何进入该功能
 
 - 点击路径：`<screen> -> <menu, tab, or panel> -> <control>`
 - 键盘快捷键：`<shortcut or none>`
@@ -28,22 +28,22 @@
 
 永不使用生成的 CSS 或 StyleX 类、动态哈希、子索引，或脆弱的 DOM 位置。
 
-#### 要演练的状态
+#### 需要测试的状态
 
-- Default, hover, focus-visible, active, disabled
-- Loading, empty, error
-- Selected, open, expanded
+- 默认、悬停、焦点可见、按下、禁用
+- 加载中、空状态、错误
+- 选中、打开、展开
 - `<relevant feature-specific variants>`
 
 标记不适用的状态。
 
 #### 前置条件和设置
 
-- Auth：`<account state>`
-- Data：`<fixture>`
-- Permissions：`<role>`
-- Flags：`<flag or none>`
-- Services：`<required availability>`
+- 登录状态：`<account state>`
+- 数据：`<fixture>`
+- 权限：`<role>`
+- 功能开关：`<flag or none>`
+- 服务：`<required availability>`
 
 #### 证据和交叉核对
 
@@ -64,7 +64,7 @@
 
 让用户进入任务应用。
 
-#### 用户如何到达那里
+#### 用户如何进入该功能
 
 - 打开应用并选择 `Sign in`。无快捷键。
 
@@ -77,9 +77,9 @@
 
 - 按钮 `Sign in`，文本框 `Email` 和 `Password`，`data-component="sign-in-form"`
 
-#### 要演练的状态
+#### 需要测试的状态
 
-- Default, focus-visible, submitting, disabled, loading, error
+- 默认、焦点可见、提交中、禁用、加载中、错误
 
 #### 前置条件和设置
 
@@ -97,7 +97,7 @@
 
 让用户浏览条目并打开一个。
 
-#### 用户如何到达那里
+#### 用户如何进入该功能
 
 - 打开 `Items` 标签页，然后选择一行。
 
@@ -110,9 +110,9 @@
 
 - 名为 `Items` 的标签页和列表、fixture 命名的行、`data-component="item-detail"`
 
-#### 要演练的状态
+#### 需要测试的状态
 
-- Loading, empty, error, selected, open, expanded
+- 加载中、空状态、错误、选中、打开、展开
 
 #### 前置条件和设置
 
@@ -130,7 +130,7 @@
 
 让用户创建或编辑一个条目。
 
-#### 用户如何到达那里
+#### 用户如何进入该功能
 
 - 从详情选择 `Edit`，或从列表选择 `New item`。
 
@@ -143,9 +143,9 @@
 
 - 按钮 `Edit`、`New item`、`Save`，表单 `Item editor`，标签关联的字段
 
-#### 要演练的状态
+#### 需要测试的状态
 
-- Default, focus-visible, dirty, validating, disabled, saving, error, success
+- 默认、焦点可见、已修改未保存、校验中、禁用、保存中、错误、成功
 
 #### 前置条件和设置
 
@@ -163,7 +163,7 @@
 
 让用户改变个人偏好。
 
-#### 用户如何到达那里
+#### 用户如何进入该功能
 
 - 打开个人资料菜单，然后选择 `Settings`。
 
@@ -176,9 +176,9 @@
 
 - 按钮 `Profile`、菜单项 `Settings`、区域 `Settings`、以用途命名的偏好属性
 
-#### 要演练的状态
+#### 需要测试的状态
 
-- Closed, open, selected, focus-visible, disabled, loading, error
+- 关闭、打开、选中、焦点可见、禁用、加载中、错误
 
 #### 前置条件和设置
 

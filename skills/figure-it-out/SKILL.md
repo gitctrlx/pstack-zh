@@ -12,7 +12,7 @@ disable-model-invocation: true
 
 打开一个 todolist，第一项是读 **poteto-mode** skill 的 Principles 一节。然后把下面的阶段作为 todo 加进去。
 
-## 阶段 A：定框
+## 阶段 A：界定问题
 
 先摸底，再承诺。在你能说清以下几点之前，不要开始运行：
 
@@ -20,7 +20,7 @@ disable-model-invocation: true
 - 范围，量化：粗略的单位和工作量，加上摸底浮现的阻塞点。
 - 严谨程度，偏高。单向门和高影响半径的给更多。可逆的低风险步骤给更少。严谨是关卡和工件，不是「更努力」。
 
-在承诺一次长运行之前，先呈现定框和取舍。可逆的工作继续推进（**never-block-on-the-human** 原则 skill），但多小时的运行值得一个检查点。
+在决定投入大量时间之前，先说明如何界定问题、做了哪些取舍。可逆的工作继续推进（**never-block-on-the-human** 原则 skill），但多小时的运行值得一个检查点。
 
 ## 阶段 B：设计工作流
 

@@ -174,7 +174,7 @@ apply prove it works. show me the real output, not the build log.
 - **用 `/arena` 做覆盖。** `/arena` 重复同一份设计或代码简报，然后选一个基底并嫁接最好的部分。`/swarm` 划分切片或声明的竞赛臂，聚合一份报告。
 - **接受每条审查评论。** 机器人和人都把真发现和噪声写在同一份列表里。`/interrogate` 只保留重跑能证明的发现，并列出它丢掉了什么、为什么，你可以任一方向覆盖。
 - **把 `auto` 当模型 slug。** `auto` 和 `inherit-parent` 的意思是"省略 model 字段，让子 agent 继承父聊天的模型"。[设置](./01-setup.md)讲了这些角色。
-- **凭一次绿色构建报告成功。** 构建证明它能编译。要求真实的命令、流程、存下的值或 profile，并期待回复里有证据。
+- **仅凭构建通过就宣告任务完成。** 构建证明它能编译。要求真实的命令、流程、存下的值或 profile，并期待回复里有证据。
 - **徒手写一个 `SKILL.md`。** 把它走[编写或修改 skill 的剧本](../../skills/poteto-mode/playbooks/authoring-a-skill.md)，这样验证和审查都会发生。
 
 指南到此为止。如果你跳着读了，回到[设置](./01-setup.md)，跑一个真实任务。这些习惯靠用养成，不靠读。

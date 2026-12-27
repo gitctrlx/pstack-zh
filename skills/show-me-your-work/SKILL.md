@@ -10,7 +10,7 @@ disable-model-invocation: true
 
 ## 格式
 
-单个 TSV 文件，每行一个决策。单元格保持单行。证据是指针，不是散文。
+单个 TSV 文件，每行一个决策。单元格保持单行。证据是指针，不是文字说明。
 
 复制 `references/decision-log-template.tsv`（表头行）开始一份干净的日志。列：
 

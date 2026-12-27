@@ -14,7 +14,7 @@ pstack 给你四种进入方式。`/how` 解释代码现在做什么。`/why` �
 /poteto-mode investigate why background jobs time out every few hours. give me what we know, what data you used, and your best hypotheses. don't change any code yet.
 ```
 
-「don't change any code yet」把这路由到 [Investigation 剧本](../../skills/poteto-mode/playbooks/investigation.md)。它追踪代码，为动机问题加上 `/why`，并返回一个带引用的解释。对于选项之间的选择，它返回一个带取舍表的推荐。问「what data you used」让 agent 把它的证据和猜测分开。当发现指向一个修复时，把修复作为新任务开始。
+「don't change any code yet」会让 agent 采用 [Investigation 剧本](../../skills/poteto-mode/playbooks/investigation.md)。它追踪代码，为动机问题加上 `/why`，并返回一个带引用的解释。对于选项之间的选择，它返回一个带取舍表的推荐。问「what data you used」让 agent 把它的证据和猜测分开。当发现指向一个修复时，把修复作为新任务开始。
 
 ## 用 `/how` 追踪行为
 

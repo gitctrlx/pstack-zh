@@ -1,6 +1,6 @@
 ### Trace 取证
 
-**你拥有从产物出发的诊断。**
+**你负责根据实际产物诊断问题。**
 
 与 **Runtime forensics** 不同，后者给活进程做插桩。这里捕获已经存在。产物是固定数据集，读它，不要重跑它。工具保持通用：cpuprofile 和 `.json.gz` 用 DevTools 或 trace 解析器，spindump 用文本编辑器，heapsnapshot 用你的 heap 工具。
 

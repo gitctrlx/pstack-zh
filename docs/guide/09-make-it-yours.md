@@ -1,6 +1,6 @@
 # 把它变成你的
 
-poteto-mode 是一个人的风格。它底下的剧本、路由和模型角色配上你的风格同样管用。这一页涵盖生成一个个人模式、从一次会话中捕获教训、修复仓库让 agent 不再重复错误、修剪面向 agent 的散文、编写一个专注的 skill，以及在信任一个 skill 变更之前测试它。
+poteto-mode 是一个人的风格。它底下的剧本、路由和模型角色配上你的风格同样管用。这一页涵盖生成一个个人模式、从一次会话中捕获教训、修复仓库让 agent 不再重复错误、修剪面向 agent 的文字说明、编写一个专注的 skill，以及在信任一个 skill 变更之前测试它。
 
 从比你以为的更小开始。你第一天不需要很多 skill，甚至不需要整个插件。平实地提示，观察 agent 在哪里失败，当同样的失败出现两次时添加一个 skill 或一个检查。
 
@@ -10,7 +10,7 @@ poteto-mode 是一个人的风格。它底下的剧本、路由和模型角色�
 /automate-me
 ```
 
-你不用描述你的风格，因为 [`/automate-me`](../../skills/automate-me/SKILL.md) 从你的历史中读出它。它挖掘活动工作区里你最近的记录，寻找重复的偏好，涵盖你喜欢的回复、委派、验证、代码、散文和流程，然后问你哪些模式真的是你。它通过 Cursor 内置的 `create-skill` 流程起草 `.cursor/skills/<your-name>-mode/SKILL.md`，让草稿通过 [`/unslop`](../../skills/unslop/SKILL.md)，并从一个 worktree 打开一个 PR，这样你像审查任何其他变更一样审查它。
+你不用描述你的风格，因为 [`/automate-me`](../../skills/automate-me/SKILL.md) 从你的历史中读出它。它挖掘活动工作区里你最近的记录，寻找重复的偏好，涵盖你喜欢的回复、委派、验证、代码、文字说明和流程，然后问你哪些模式真的是你。它通过 Cursor 内置的 `create-skill` 流程起草 `.cursor/skills/<your-name>-mode/SKILL.md`，让草稿通过 [`/unslop`](../../skills/unslop/SKILL.md)，并从一个 worktree 打开一个 PR，这样你像审查任何其他变更一样审查它。
 
 每当你的习惯漂移时再运行它：
 
@@ -49,15 +49,15 @@ poteto-mode 是一个人的风格。它底下的剧本、路由和模型角色�
 
 不带参数运行它，它会自己从历史中找到类别。`/reflect` 和 `/correct` 分工。`/reflect` 从一次会话改进 skill。`/correct` 改变仓库，让一类错误无法回来。当修复是一个新边界时，把它与 `/architect` 配对。[Run many projects in parallel](./07-overnight.md#并行运行许多项目) 有一个在整个仓库上同时做这两件事的提示词。
 
-## 用 `/no-prose` 修剪面向 agent 的散文
+## 用 `/no-prose` 修剪面向 agent 的文字说明
 
 ```text
 /no-prose
 ```
 
-[`/no-prose`](../../skills/no-prose/SKILL.md) 审计范围内无结构的面向 agent 的 markdown（`AGENTS.md`、`CLAUDE.md`、`.cursor/rules/**`、`.cursor/skills/**` 和架构文档），把可机械强制的主张编码为代码、类型、lint 或测试，并删除代码或现有检查已经强制的主张。如果散文存活，它会按照 [Eval playbook](../../skills/poteto-mode/playbooks/eval.md) 运行一个 3 臂盲法消融，并删除任何未达到预注册修剪标准的文本。
+[`/no-prose`](../../skills/no-prose/SKILL.md) 审计范围内无结构的面向 agent 的 markdown（`AGENTS.md`、`CLAUDE.md`、`.cursor/rules/**`、`.cursor/skills/**` 和架构文档），把可机械强制的主张编码为代码、类型、lint 或测试，并删除代码或现有检查已经强制的主张。如果文字说明存活，它会按照 [Eval playbook](../../skills/poteto-mode/playbooks/eval.md) 运行一个 3 臂盲法消融，并删除任何未达到预注册修剪标准的文本。
 
-`/correct` 和 `/no-prose` 分工。`/correct` 从重复的 agent 错误出发并编码修复。`/no-prose` 自上而下审计现有的文档、规则和 skill，并删除未通过盲法消融的散文。
+`/correct` 和 `/no-prose` 分工。`/correct` 从重复的 agent 错误出发并编码修复。`/no-prose` 自上而下审计现有的文档、规则和 skill，并删除未通过盲法消融的文字说明。
 
 ## 编写一个专注的 skill
 
@@ -67,19 +67,19 @@ poteto-mode 是一个人的风格。它底下的剧本、路由和模型角色�
 /poteto-mode write a skill for verifying database migrations in this repo
 ```
 
-写一个 skill 匹配 [Authoring or modifying a skill playbook](../../skills/poteto-mode/playbooks/authoring-a-skill.md)，它通过 Cursor 内置的 `create-skill` 路由，验证 frontmatter 和链接，并通过 Opening a PR 剧本交付结果。面向 agent 的散文比面向人的散文门槛更高，因为一句无用的话会变成某个未来 agent 遵循的指令。让剧本守住那个门槛，而不是徒手写一个 `SKILL.md`。
+写一个 skill 匹配 [Authoring or modifying a skill playbook](../../skills/poteto-mode/playbooks/authoring-a-skill.md)，它通过 Cursor 内置的 `create-skill` 路由，验证 frontmatter 和链接，并通过 Opening a PR 剧本交付结果。面向 agent 的文字说明比面向人的文字说明门槛更高，因为一句无用的话会变成某个未来 agent 遵循的指令。让剧本守住那个门槛，而不是徒手写一个 `SKILL.md`。
 
 两个特殊情况有它们自己的生成器。一个必须驱动你的应用并证明行为的 skill 是验证 skill，所以改用 [`/create-verification-skill`](../../skills/create-verification-skill/SKILL.md) 和 [`/maintain-verification-skill`](../../skills/maintain-verification-skill/SKILL.md)。一个用模型检查器、证明或另一个验证器检查你的代码某个性质的 skill 是形式化验证 skill，所以用 [`/create-formal-verification-skill`](../../skills/create-formal-verification-skill/SKILL.md) 和 [`/maintain-formal-verification-skill`](../../skills/maintain-formal-verification-skill/SKILL.md)。[Verify and ship](./06-verify-and-ship.md#用形式化验证-skill-证明一个性质) 涵盖这两种。
 
 ## 用 `/technical-writing` 按标准写文档
 
-skill 不是你交付的唯一散文。对于文档、RFC、readme、PR 描述和提交消息：
+skill 不是你交付的唯一文字说明。对于文档、RFC、readme、PR 描述和提交消息：
 
 ```text
 /technical-writing review the readme changes
 ```
 
-[`/technical-writing`](../../skills/technical-writing/SKILL.md) 应用一个分层标准。它的目标是疲惫的工程师一遍就能读懂的散文。它先选择文档的模式（教程、操作指南、参考或解释），然后逐句推进：谁做什么、一句一个想法、没有什么能读出两种意思。用它审查你或一个 agent 刚写的东西，或在你要求一份文档时预先点名它。
+[`/technical-writing`](../../skills/technical-writing/SKILL.md) 应用一个分层标准。它的目标是疲惫的工程师一遍就能读懂的文字说明。它先选择文档的模式（教程、操作指南、参考或解释），然后逐句推进：谁做什么、一句一个想法、没有什么能读出两种意思。用它审查你或一个 agent 刚写的东西，或在你要求一份文档时预先点名它。
 
 ## 盲测一个 skill 变更
 
