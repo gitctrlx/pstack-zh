@@ -47,7 +47,7 @@ poteto-mode 是一个人的风格。它底下的剧本、路由和模型角色�
 
 它读取最近的提交、revert、审查评论和解释变通办法的评论，然后把错误分组。一类错误发生了两次就算数。它以能奏效的最高层级、每类一个提交地修复最频繁的类别，并证明每个新检查在一个真实的过去错误上失败。它还在 agent 指令文件里保留一张表，把每条规则与什么强制它配对，这样一条什么都不强制的规则会作为重复出现。回复列出每一类及其证据、所选层级，以及为什么更高层级行不通。
 
-不带参数运行它，它会自己从历史中找到类别。`/reflect` 和 `/correct` 分工。`/reflect` 从一次会话改进 skill。`/correct` 改变仓库，让一类错误无法回来。当修复是一个新边界时，把它与 `/architect` 配对。[Run many projects in parallel](./07-overnight.md#run-many-projects-in-parallel) 有一个在整个仓库上同时做这两件事的提示词。
+不带参数运行它，它会自己从历史中找到类别。`/reflect` 和 `/correct` 分工。`/reflect` 从一次会话改进 skill。`/correct` 改变仓库，让一类错误无法回来。当修复是一个新边界时，把它与 `/architect` 配对。[Run many projects in parallel](./07-overnight.md#并行运行许多项目) 有一个在整个仓库上同时做这两件事的提示词。
 
 ## 用 `/no-prose` 修剪面向 agent 的散文
 
@@ -69,7 +69,7 @@ poteto-mode 是一个人的风格。它底下的剧本、路由和模型角色�
 
 写一个 skill 匹配 [Authoring or modifying a skill playbook](../../skills/poteto-mode/playbooks/authoring-a-skill.md)，它通过 Cursor 内置的 `create-skill` 路由，验证 frontmatter 和链接，并通过 Opening a PR 剧本交付结果。面向 agent 的散文比面向人的散文门槛更高，因为一句无用的话会变成某个未来 agent 遵循的指令。让剧本守住那个门槛，而不是徒手写一个 `SKILL.md`。
 
-两个特殊情况有它们自己的生成器。一个必须驱动你的应用并证明行为的 skill 是验证 skill，所以改用 [`/create-verification-skill`](../../skills/create-verification-skill/SKILL.md) 和 [`/maintain-verification-skill`](../../skills/maintain-verification-skill/SKILL.md)。一个用模型检查器、证明或另一个验证器检查你的代码某个性质的 skill 是形式化验证 skill，所以用 [`/create-formal-verification-skill`](../../skills/create-formal-verification-skill/SKILL.md) 和 [`/maintain-formal-verification-skill`](../../skills/maintain-formal-verification-skill/SKILL.md)。[Verify and ship](./06-verify-and-ship.md#prove-a-property-with-a-formal-verification-skill) 涵盖这两种。
+两个特殊情况有它们自己的生成器。一个必须驱动你的应用并证明行为的 skill 是验证 skill，所以改用 [`/create-verification-skill`](../../skills/create-verification-skill/SKILL.md) 和 [`/maintain-verification-skill`](../../skills/maintain-verification-skill/SKILL.md)。一个用模型检查器、证明或另一个验证器检查你的代码某个性质的 skill 是形式化验证 skill，所以用 [`/create-formal-verification-skill`](../../skills/create-formal-verification-skill/SKILL.md) 和 [`/maintain-formal-verification-skill`](../../skills/maintain-formal-verification-skill/SKILL.md)。[Verify and ship](./06-verify-and-ship.md#用形式化验证-skill-证明一个性质) 涵盖这两种。
 
 ## 用 `/technical-writing` 按标准写文档
 

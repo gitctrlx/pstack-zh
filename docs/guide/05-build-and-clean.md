@@ -32,7 +32,7 @@
 
 对于一个数字的持续改进，有 [Hillclimb 剧本](../../skills/poteto-mode/playbooks/hillclimb.md)。给它指标、目标和尝试次数下限，它就用一套冻结的测量 harness 一次一个假设地循环。它保留胜利，回退其他一切。
 
-两个性能剧本都会对它们的数字运行 [`/benchmark-checklist`](../../skills/benchmark-checklist/SKILL.md)。Perf issue 审查它的基线和之后的每个数字，Hillclimb 在冻结 harness 之前审查它。[验证并交付](./06-verify-and-ship.md#vet-a-measured-number-with-benchmark-checklist)展示了什么时候该你自己输入它。
+两个性能剧本都会对它们的数字运行 [`/benchmark-checklist`](../../skills/benchmark-checklist/SKILL.md)。Perf issue 审查它的基线和之后的每个数字，Hillclimb 在冻结 harness 之前审查它。[验证并交付](./06-verify-and-ship.md#用-benchmark-checklist-审查一个测量数字)展示了什么时候该你自己输入它。
 
 有时你想在任何修复之前先拿到原因。对于一个活的症状，比如泄漏、空闲 CPU 自旋或视觉毛刺，[Runtime forensics 剧本](../../skills/poteto-mode/playbooks/runtime-forensics.md)会对运行中的进程加埋点。对于你已经捕获的 profile，[Trace forensics 剧本](../../skills/poteto-mode/playbooks/trace-forensics.md)读取产物，并把热点帧映射回源码。两者都返回诊断，而不是修复：
 

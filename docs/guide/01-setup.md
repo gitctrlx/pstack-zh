@@ -34,11 +34,11 @@ Cursor 会确认插件已安装。
 
 在设置末尾，`/setup-pstack` 会在你的项目中寻找证明 app 行为的方法，要么是一个 `verify-*` skill，要么是一个现有 harness。如果两者都没找到，它会提议一次，用 [`/create-verification-skill`](../../skills/create-verification-skill/SKILL.md) 生成一个。
 
-说好，它就写入 `.cursor/skills/verify-<app>/`，一个项目本地 skill，教 agent 像用户那样驱动你的 app。它会先证明 skill 能用一次，再交给你。说不，设置就继续。你随时可以自己运行 `/create-verification-skill`。[验证并交付](./06-verify-and-ship.md#create-a-project-verification-skill)深入涵盖它。
+说好，它就写入 `.cursor/skills/verify-<app>/`，一个项目本地 skill，教 agent 像用户那样驱动你的 app。它会先证明 skill 能用一次，再交给你。说不，设置就继续。你随时可以自己运行 `/create-verification-skill`。[验证并交付](./06-verify-and-ship.md#创建一个项目验证-skill)深入涵盖它。
 
 如果你刚接触 pstack，说好。一个能检查自己工作的 agent 会一直干到检查通过。一个不能的，会把每个结果都交回给你手动检查。在本指南的一切之中，验证 skill 的回报最大。
 
-然后 setup 会提议一次，用 [`/create-formal-verification-skill`](../../skills/create-formal-verification-skill/SKILL.md) 生成一个形式化验证 skill，除非项目已经有一个。测试检查有人想到要写的用例。一个形式化验证 skill 在一个声明的范围内，检查你代码的一个关键性质的每种情形，比如「一个 job 永远不会同时运行两次」。当你的代码有并发、重试、状态机或解析器时说好，在那里 bug 代价高昂，而测试很少触及会出问题的情形。否则说不，如果情况变化以后再运行。[验证并交付](./06-verify-and-ship.md#prove-a-property-with-a-formal-verification-skill)涵盖它。
+然后 setup 会提议一次，用 [`/create-formal-verification-skill`](../../skills/create-formal-verification-skill/SKILL.md) 生成一个形式化验证 skill，除非项目已经有一个。测试检查有人想到要写的用例。一个形式化验证 skill 在一个声明的范围内，检查你代码的一个关键性质的每种情形，比如「一个 job 永远不会同时运行两次」。当你的代码有并发、重试、状态机或解析器时说好，在那里 bug 代价高昂，而测试很少触及会出问题的情形。否则说不，如果情况变化以后再运行。[验证并交付](./06-verify-and-ship.md#用形式化验证-skill-证明一个性质)涵盖它。
 
 设置之后，开始一个新聊天。模型规则适用于新会话。
 

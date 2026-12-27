@@ -65,7 +65,7 @@ separate before serializing shared state. give each attempt its own worktree, no
 
 还有一条元原则：
 
-- [Encode Lessons in Structure](../../skills/principle-encode-lessons-in-structure/SKILL.md) 把你重复过两次的建议变成一个 lint、检查或脚本。[`/correct`](../../skills/correct/SKILL.md) 把它应用到整个仓库，如 [Make it yours](./09-make-it-yours.md#fix-the-environment-with-correct) 中所示。
+- [Encode Lessons in Structure](../../skills/principle-encode-lessons-in-structure/SKILL.md) 把你重复过两次的建议变成一个 lint、检查或脚本。[`/correct`](../../skills/correct/SKILL.md) 把它应用到整个仓库，如 [Make it yours](./09-make-it-yours.md#用-correct-修复环境) 中所示。
 
 不要背这份清单。现在略读它，然后当你抓到 agent 在做某件这里的一个名字本可以阻止的事时再回来。词汇就是这样粘住的。
 

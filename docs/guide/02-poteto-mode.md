@@ -98,7 +98,7 @@ continue
 keep going until done
 ```
 
-短之所以管用，是因为剧本持有结构，而 Custom Mode 让 `/poteto-mode` 在每一轮都留在上下文里。[设置 pstack](./01-setup.md#run-your-first-task)展示如何启动一个。你的话携带意图，skill 携带严谨。
+短之所以管用，是因为剧本持有结构，而 Custom Mode 让 `/poteto-mode` 在每一轮都留在上下文里。[设置 pstack](./01-setup.md#运行你的第一个任务)展示如何启动一个。你的话携带意图，skill 携带严谨。
 
 ## 用 "new task" 切换任务
 

@@ -14,6 +14,8 @@ fork 它。改进它。把它变成你的。欢迎 PR！
 
 ## 安装
 
+> 以下命令和生成脚本说明来自上游。命令安装的是官方 pstack，未指定本中文仓库。下文提到的仓库根目录指 `cursor/plugins`。
+
 ```bash
 /add-plugin pstack
 ```
