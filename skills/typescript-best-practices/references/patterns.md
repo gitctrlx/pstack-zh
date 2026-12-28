@@ -1,10 +1,10 @@
 # TypeScript 模式
 
-`SKILL.md` 中每条规则的代码示例。底层原则与语言无关。见 **type-system-discipline** 和 **boundary-discipline** 原则 skill。
+`SKILL.md` 里每条规则的代码示例。底层的原则与语言无关，见 **type-system-discipline** 和 **boundary-discipline** 两个原则 skill。
 
 ## 品牌类型
 
-给原语打上品牌，让它们无法被混淆。在边界处验证一次。下游代码信任类型。
+给基本类型打上品牌，免得互相混用。在边界处验证一次，内部代码直接信任类型。
 
 ```ts
 type AgentId = string & { readonly __brand: "AgentId" };
@@ -23,11 +23,11 @@ function focusAgent(id: AgentId): void {
 }
 ```
 
-匹配 `readonly __brand: 'X'` 的形状。不要发明新约定。
+沿用 `readonly __brand: 'X'` 这个形状，别自创一套约定。
 
 ## 可判别联合
 
-用字面量判别字段建模变体。每个变体共享字段名，每个变体的值唯一，所以不可能的组合无法被表示。
+用字面量判别字段建模各个变体。每个变体共用同一个字段名，取值各不相同，不可能的组合根本写不出来。
 
 ```ts
 // Don't. Boolean + optionals lets contradictory states exist.
@@ -40,13 +40,13 @@ type DiffState =
   | { kind: "error"; error: string };
 ```
 
-挑一个判别字段名（`kind`、`type`、`tag`）并坚持用它。
+判别字段名选一个（`kind`、`type`、`tag`），然后一直用下去。
 
 ## 构造式建模
 
-从全都合法的部件构建类型，而不是用运行时检查去限制一个宽松类型。
+用全都合法的部件把类型搭出来，而不是拿一个宽松类型再靠运行时检查去收紧。
 
-非空，用可变元组：
+非空数组，用可变长元组：
 
 ```ts
 type NonEmpty<T> = [T, ...T[]];
@@ -63,19 +63,19 @@ function pickWinner(entries: NonEmpty<string>): string {
 }
 ```
 
-收到普通的 `T[]` 时，用类型守卫收窄一次即可。此后，类型本身就能表明数组非空：
+手里是普通的 `T[]` 时，用守卫收窄一次，这个事实之后就跟着类型走：
 
 ```ts
 const isNonEmpty = <T>(arr: T[]): arr is NonEmpty<T> => arr.length > 0;
 ```
 
-偶数长度，作为对：
+偶数长度，写成成对的元组：
 
 ```ts
 type Pairs<T> = [T, T][];
 ```
 
-一个时间范围，作为起点加时长：
+时间范围，写成起点加时长：
 
 ```ts
 // Don't: a comment holds the invariant
@@ -85,17 +85,17 @@ type TimeRange = { start: Date; end: Date }; // start <= end
 type TimeRange = { start: Date; durationMs: number };
 ```
 
-让 `durationMs` 保持普通数字。只有当一个原始数字可能被传到期望时长的地方时，才给它打品牌（按品牌类型），不要出于反射。挑选让坏状态不可构造的表示，然后在其上暴露你需要的读法（`pairs.flat()`、一个 `rangeEnd()` 辅助函数）。
+`durationMs` 保持普通数字即可。只有当裸数字真可能被传到该传时长的地方，才给它打品牌（见品牌类型一节），别条件反射式地打。选那种让坏状态构造不出来的表示，再在上面提供你需要的读法（`pairs.flat()`、一个 `rangeEnd()` 辅助函数）。
 
 ## 最简单的全函数类型
 
-不要强化一切。当 `T[]` 上的每个操作都是全函数时，保持 `T[]`：
+别什么都强化。`T[]` 上的操作全都是全函数时，就保持 `T[]`：
 
 ```ts
 const sum = (xs: number[]) => xs.reduce((a, b) => a + b, 0); // [] is 0, fine
 ```
 
-只有当类型过于宽泛，迫使调用方做出不实断言时，才收紧类型。典型迹象包括 `!`、`arr[0] as T`，以及在「should never happen」的分支里抛出异常：
+宽松类型逼得某个使用点不得不撒谎时，才强化。信号是 `!`、`arr[0] as T`，还有「should never happen」式的 throw：
 
 ```ts
 // Don't: partiality smuggled past the compiler
@@ -109,11 +109,11 @@ function newestSession(sessions: NonEmpty<Session>): Session {
 }
 ```
 
-把结果弱化为 `Session | undefined` 是另一种全函数签名。
+把结果放宽成 `Session | undefined`，是另一种全函数签名。
 
-## `unknown` 优于 `any`
+## 用 `unknown`，不用 `any`
 
-外部数据永远是 `unknown`。使用前先收窄。
+外部数据一律是 `unknown`，先收窄再用。
 
 ```ts
 // Don't
@@ -131,9 +131,9 @@ function handle(input: unknown) {
 
 外部来源包括 RPC 载荷、`JSON.parse`、`postMessage`、IPC、文件内容、环境变量、数据库结果。
 
-## Schema 优先于手写守卫
+## 先找 schema，别手写守卫
 
-在为外部数据写逐属性的类型守卫之前，先找仓库的运行时 schema 库和现有 schema。让一个 schema 拥有验证，并从它派生 TypeScript 类型。不要维护一个 schema、一个重复接口和一个可能彼此漂移的守卫。
+给外部数据写逐属性的类型守卫之前，先看看仓库用的运行时 schema 库和现成的 schema。让一个 schema 负责验证，TypeScript 类型从它派生。别同时维护 schema、重复的接口和守卫三份东西，它们迟早对不上。
 
 ```ts
 import { z } from "zod";
@@ -150,11 +150,11 @@ function parseUser(input: unknown): User {
 }
 ```
 
-当失败是预期分支时用 `safeParse`。当仓库用另一个 schema 库时，用等价的推断辅助函数。不要为一个守卫添加新的 schema 依赖。这条规则优先代码库已经信任的 schema 系统。
+失败是预期分支时用 `safeParse`。仓库用的是别的 schema 库，就用它等价的类型推断辅助函数。别为一个守卫新引入 schema 依赖。这条规则的出发点，是优先用代码库已经信任的那套 schema。
 
-## 没有 `as` 转换
+## 不用 `as` 强转
 
-每个 `as` 都是潜在的运行时崩溃。只在类型系统验证了主张之后才转换。
+每个 `as` 都是一次潜在的运行时崩溃。类型系统验证过结论之后，才能转。
 
 ```ts
 import { z } from "zod";
@@ -176,7 +176,7 @@ function parseUser(data: unknown): User {
 }
 ```
 
-当类型在先时，用它证明的类型标注验证器。编译器随后会拒绝一个证明少于类型的验证器。从下面的对象中移除 `name`，赋值就无法编译。
+类型先行时，用它要证明的类型给验证器加标注。这样验证器证明的东西少于类型，编译器就会拒绝。把下面对象里的 `name` 删掉，赋值立刻编译不过。
 
 ```ts
 type User = { id: string; name: string };
@@ -184,22 +184,22 @@ type User = { id: string; name: string };
 const userSchema: z.ZodType<User> = z.object({ id: z.string(), name: z.string() });
 ```
 
-当从现有代码中重构掉一个 `as` 时，识别 TypeScript 为什么无法推断：
+把现有代码里的 `as` 重构掉时，先弄清 TypeScript 为什么推断不出来：
 
-- 缺判别字段：加一个，切换到可判别联合。
-- 源类型过宽（比如 `Record<string, unknown>`）：收窄它。
-- 无类型边界：用拥有该形状的 schema 解析。只在没有 schema 处添加 schema。
-- 真正不可表达：用品牌类型或 `satisfies`。
+- 缺判别字段：补上，改成可判别联合。
+- 源类型太宽（比如 `Record<string, unknown>`）：收窄它。
+- 边界没有类型：用管这个形状的 schema 解析；没有 schema 的地方才新增。
+- 确实表达不出来：用品牌类型或 `satisfies`。
 
-## 收窄层级
+## 收窄手段的优先级
 
 从最好到最后手段：
 
-1. **可判别联合 switch / if。** 编译器自动收窄。
-2. **`in` 运算符。** `"key" in obj` 收窄到包含该键的变体。
-3. **`typeof` / `instanceof`。** 用于原语和类实例。
-4. **用户定义类型守卫。** 当以上不够时。
-5. **`as` 转换。** 只在验证之后。
+1. **可判别联合的 switch / if。** 编译器自动收窄。
+2. **`in` 运算符。** `"key" in obj` 收窄到带这个键的变体。
+3. **`typeof` / `instanceof`。** 用于基本类型和类实例。
+4. **自定义类型守卫。** 上面都不够用时。
+5. **`as` 强转。** 只在验证之后。
 
 ```ts
 function area(s: Shape): number {
@@ -210,7 +210,7 @@ function area(s: Shape): number {
 
 ## 类型守卫
 
-一个守卫必须真的验证主张。一个说谎的守卫比 `as` 更糟。
+守卫必须真的把结论验证出来。撒谎的守卫比 `as` 还糟。
 
 ```ts
 function isCircle(s: Shape): s is Shape & { kind: "circle" } {
@@ -218,11 +218,11 @@ function isCircle(s: Shape): s is Shape & { kind: "circle" } {
 }
 ```
 
-可能时优先判别字段收窄。
+能用判别字段收窄时，优先用它。
 
-## 穷尽性
+## 穷尽性检查
 
-在 default 分支中，把判别字段赋给一个 `never` 类型的局部变量。
+在 default 分支里，把判别字段赋给一个 `never` 类型的局部变量。
 
 ```ts
 // Value-returning switch
@@ -256,11 +256,11 @@ function handle(s: Shape): void {
 }
 ```
 
-返回值 switch 用 return 风格，语句 switch 用 void 风格。
+有返回值的 switch 用 return 写法，语句型 switch 用 void 写法。
 
-## `satisfies` 优于 `as`
+## 用 `satisfies`，不用 `as`
 
-`satisfies` 验证而不拓宽字面量类型。
+`satisfies` 只验证，不会把字面量类型拓宽。
 
 ```ts
 // Don't. Widens, loses literal types.
@@ -273,15 +273,15 @@ const config = { theme: "dark", cols: 3 } satisfies Config;
 
 ## 边界验证
 
-在数据跨入处验证一次。在内部信任类型。见 **boundary-discipline** 原则 skill。
+数据跨进来的地方验证一次，内部信任类型。见 **boundary-discipline** 原则 skill。
 
-- **线格式**（proto、JSON-RPC）：用 `ignoreUnknownFields` 解析，让向前兼容的变更不弄坏旧客户端。
-- **持久化 JSON：** 带版本号的 blob，解析周围有 try/catch。
-- **不要重新验证**调用链深处。
+- **线上传输格式**（proto、JSON-RPC）：用 `ignoreUnknownFields` 解析，向前兼容的改动才不会弄坏旧客户端。
+- **持久化的 JSON：** 带版本号的 blob，解析外层包 try/catch。
+- **不要重复验证**，尤其别在调用链深处。
 
-## Schema 派生类型
+## 从 schema 派生类型
 
-当一个 `.proto`、OpenAPI 规格、GraphQL schema 或数据库迁移已经定义了一个形状时，从生成的类型派生，而不是重复它们。
+`.proto`、OpenAPI 规格、GraphQL schema 或数据库迁移已经定义了形状，就从生成的类型派生，别再抄一份。
 
 ```ts
 // Don't. Duplicate shape, drifts when the schema changes.
@@ -300,7 +300,7 @@ function renderChecks(s: Pick<ChecksMessage, "totalCount" | "checks">) {
 }
 ```
 
-在写新接口之前，先伸手拿 `Pick`、`Omit`、`Parameters`、`ReturnType`、`Awaited`、`typeof`。
+写新接口之前，先想想 `Pick`、`Omit`、`Parameters`、`ReturnType`、`Awaited`、`typeof` 够不够用。
 
 ## 对象参数
 
@@ -325,4 +325,4 @@ openFile({
 });
 ```
 
-在热路径上跳过：逐帧渲染、tokenizer、解析器，任何分配成本重要的紧循环。
+热路径上跳过这一条：逐帧渲染、tokenizer、解析器，凡是紧循环里分配成本敏感的地方。

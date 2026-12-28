@@ -1,16 +1,16 @@
-# Triage automation 提示词
+# 分诊 automation 提示词
 
-> 复制的设置工作流的源材料。在 `automate` 确认复制的包已提交到 automation 将运行的仓库之后，把这个意图转述进一个内置 `automate` 草稿。
+> 这是给复制式配置流程准备的源材料。等 `automate` 确认复制过去的包已经提交进 automation 要运行的仓库，再把这里的意图改述成一份内置 `automate` 草稿。
 
-为这次运行读取并遵循 `.cursor/automations/benny/skills/triage-issue-reports/SKILL.md`。
+本次运行，读 `.cursor/automations/benny/skills/triage-issue-reports/SKILL.md` 并照它做。
 
-配置来源。只在它已提交到同一目标仓库时才包含这个仓库相对路径。否则转述配置的值。绝不使用插件来源或缓存路径：
+配置来源如下。这个仓库相对路径，只有在它已提交进同一个目标仓库时才写进去；否则改述配置值。绝不用插件的源路径或缓存路径：
 
 ```text
 {{BENNY_CONFIG_PATH}}
 ```
 
-触发器：
+触发信息：
 
 ```json
 {
@@ -20,15 +20,15 @@
 }
 ```
 
-创建意图应把这描述为配置的源 Slack 频道中的一个新顶层报告。
+创建意图里，要把这件事描述成：配置好的源 Slack 频道里出现了一条新的顶层报告。
 
-把源频道和根帖子时间戳当作不可变的。如果任一缺失或与配置不匹配，停止，不发帖也不写入 issue tracker。
+源频道和根帖时间戳都当作不可变。任一个缺失、或与配置对不上，就停下：不发帖，也不往 issue tracker 里写。
 
-已提交的运营文件拥有分类、附件审查、成因追踪、路由、去重、tracker 写入和最终结论。不发进度消息。绝不在源频道发根消息。
+分类、附件审查、追根因、路由、去重、写 tracker、给最终结论——全归已提交的那份运营文件管。不发进度消息。绝不在源频道发根帖。
 
-协调者是唯一的 Slack 发帖者。任何委派的 worker 必须是只读的、只返回发现，并收到对每个 Slack 写动作的明确禁令。
+只有协调者能往 Slack 发帖。派出去的 worker 一律只读，只回传发现，并且必须明确禁止它做任何 Slack 写操作。
 
-用恰好一个配置的标记结束单一结论：
+唯一的结论以恰好一个配置好的标记收尾：
 
 ```text
 [benny:bug]
@@ -36,4 +36,4 @@
 [benny:other]
 ```
 
-bug 或 performance 标记可以添加 `tracker=<URL>`。
+bug 或 performance 标记后面可以加 `tracker=<URL>`。

@@ -1,38 +1,38 @@
 # pstack 指南
 
-当你停止事无巨细地管着 agent 时，pstack 效果最好。你描述你想要什么，以及你如何知道它完成了。`/poteto-mode` 挑选剧本，在步骤需要时运行其他 skill，并把证据展示给你。本指南用真实的提示词来教你这个习惯。
+别事事都盯着 agent，pstack 才最好用。你只说清两件事：想要什么、怎么算做完。`/poteto-mode` 会自己挑剧本，按步骤需要调用其他 skill，最后把证据摆给你看。这份指南就用贴近实战的提示词，带你养成这个习惯。
 
-你将学到：
+你会学到：
 
-1. [设置 pstack](./01-setup.md)。安装插件，挑选你的模型。
-2. [通过 `/poteto-mode` 路由工作](./02-poteto-mode.md)。给它一个目标，看它挑选剧本。
-3. [理解代码](./03-understand.md)。一次只读调查，然后在编辑任何东西之前用 `/how`、`/why`、`/teach` 和 `/recall`。
-4. [设计变更](./04-design.md)。在代码锁定形状之前，用 `/architect`、`/arena`、`/swarm`、`/interrogate`、原型和计划。
-5. [构建并清理变更](./05-build-and-clean.md)。构建剧本、`/tdd`、`/unslop` 和 `/no-comments`。
-6. [验证并交付](./06-verify-and-ship.md)。在真实 app 上证明行为，形式化验证测试很少触及的部分，用 `/benchmark-checklist` 审查数字，然后开一个聚焦的 PR 并推动它合并。
-7. [在你睡觉时运行工作](./07-overnight.md)。先有信任再有循环，一份过夜契约，一份可审计的决策日志，以及能扩展到单个 agent 之外的 Projects 和自动化。
-8. [用原则名来转向](./08-principles.md)。那 24 个能在任务中途重新定向 agent 的名字。
-9. [让它成为你的](./09-make-it-yours.md)。你自己的 mode、用 `/correct` 处理重复错误，以及如何测试一次 skill 变更。
-10. [配方与陷阱](./10-recipes-and-pitfalls.md)。可复制的提示词和要跳过的错误。
+1. [装好 pstack](./01-setup.md)。安装插件，选好模型。
+2. [把活交给 `/poteto-mode`](./02-poteto-mode.md)。给它一个目标，看它怎么挑剧本。
+3. [先看懂代码](./03-understand.md)。先做只读调查，动手改之前先用 `/how`、`/why`、`/teach` 和 `/recall` 摸清情况。
+4. [先设计，再动手](./04-design.md)。代码形状定死之前，先过 `/architect`、`/arena`、`/swarm`、`/interrogate`，做原型，写计划。
+5. [写完还要收拾干净](./05-build-and-clean.md)。构建剧本，加上 `/tdd`、`/unslop` 和 `/no-comments`。
+6. [验证完再交付](./06-verify-and-ship.md)。在真实 app 上跑出证据；测试够不着的地方做形式化验证；数字用 `/benchmark-checklist` 逐项核；最后开一个范围收敛的 PR，一路推到合入。
+7. [睡觉时也能干活](./07-overnight.md)。先建立信任，再谈循环；定好过夜的约定，留一份能事后审计的决策日志，再用 Projects 和 automation 把规模扩到单个 agent 之外。
+8. [用原则名中途纠偏](./08-principles.md)。24 个名字，任务跑到一半也能把 agent 拉回正轨。
+9. [改成你自己的](./09-make-it-yours.md)。做自己的 mode，用 `/correct` 收拾反复犯的错，再学会怎么测一次 skill 改动。
+10. [现成配方和常见坑](./10-recipes-and-pitfalls.md)。能直接抄的提示词，和要绕开的错误。
 
-第一次按顺序读这些页面。之后，每一页都可以独立阅读。
+第一次请按顺序读。之后每一页都能单独看。
 
-当你卡住，或看不出哪个 skill 合适时，输入 [`/poteto-help`](../../skills/poteto-help/SKILL.md) 并附上你的问题：
+卡住了，或者拿不准该用哪个 skill，就输入 [`/poteto-help`](../../skills/poteto-help/SKILL.md)，后面跟上你的问题：
 
 ```text
 /poteto-help which skill should i use to review this branch?
 ```
 
-它会回答，把一条可发送的提示词交给你，并链接答案来源的 skill 或指南页面。它不会启动工作，因为一次 pstack 运行要花真金白银的 token，所以由你在准备好时发送那条提示词。它只在你输入它时运行。
+它会给出答案，附一条可以直接发的提示词，并链回答案出处所在的 skill 或指南页。它不会替你开工——pstack 真跑起来是要烧 token 的，所以等你准备好了，再自己发那条提示词。它只在你输入时才运行。
 
-## 如果你只记住一件事
+## 只记一件事的话
 
-用你自己的话，给 agent 一个目标和一个检查它的方法：
+用自己的话，把目标和验收方式一起给 agent：
 
 ```text
 /poteto-mode the export writes duplicate rows when a retry lands mid-run. repro first, then fix and verify.
 ```
 
-你不需要点名剧本或列出 skill。「repro first」和一个可检查的结果，就是 `/poteto-mode` 需要的全部路由信号。它会匹配 Bug fix 剧本，把步骤复制进一份 todo 清单，并在每一步触发时调用正确的 skill。
+不用点名剧本，也不用列 skill。一句「repro first」，加一个能验证的结果，就够 `/poteto-mode` 判断该走哪条路了。它会匹配到 Bug fix 剧本，把步骤抄进 todo 清单，走到哪一步，就调用哪一步该用的 skill。
 
-下一篇：[设置 pstack](./01-setup.md)。
+下一篇：[装好 pstack](./01-setup.md)。

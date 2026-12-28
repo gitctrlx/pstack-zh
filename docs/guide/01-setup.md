@@ -1,10 +1,10 @@
-# 设置 pstack
+# 安装配置 pstack
 
-在本页，你安装插件、挑选 pstack 使用的模型，并运行你的第一个任务。设置就是一条命令加一段简短的对话。
+这一页带你装好插件、选好 pstack 用的模型、跑第一个任务。整个配置就是一条命令加几轮问答。
 
 ## 安装插件
 
-在 Cursor 聊天中运行：
+在 Cursor 聊天里运行：
 
 ```text
 /add-plugin pstack
@@ -12,9 +12,9 @@
 
 Cursor 会确认插件已安装。
 
-在 Claude Code 中，运行 `/plugin marketplace add cursor/plugins`，然后运行 `/plugin install pstack@cursor-plugins`。Claude Code 会给插件命令加前缀，所以本指南的每条命令在那里都带一个 `pstack:` 前缀，比如 `/pstack:setup-pstack`，它把它的模型规则写到 `~/.claude/rules/pstack-models.md`。[Claude Code 适配器](../harness/claude-code.md)涵盖其他差异。
+在 Claude Code 里，先运行 `/plugin marketplace add cursor/plugins`，再运行 `/plugin install pstack@cursor-plugins`。Claude Code 会给插件命令加前缀，所以本指南里的每条命令在那边都要带 `pstack:` 前缀，比如 `/pstack:setup-pstack`，它的模型规则写到 `~/.claude/rules/pstack-models.md`。其余差异见 [Claude Code 适配说明](../harness/claude-code.md)。
 
-## 挑选你的模型
+## 选模型
 
 运行：
 
@@ -22,45 +22,45 @@ Cursor 会确认插件已安装。
 /setup-pstack
 ```
 
-[`/setup-pstack`](../../skills/setup-pstack/SKILL.md) 检测你能访问的模型，询问推理预算，展示每个角色（代码委派、判断、审查面板），并问你想要什么。回答这些问题。它会写入 `~/.cursor/rules/pstack-models.mdc`，一条每个 pstack skill 都会读的小规则。
+[`/setup-pstack`](../../skills/setup-pstack/SKILL.md)会探测你能用哪些模型，问你推理预算，把每个角色（写代码的、做判断的、审查面板）摆出来，问你想怎么配。照着回答就行。它会写出 `~/.cursor/rules/pstack-models.mdc`，一条小规则，每个 pstack skill 都会读。
 
-默认值与 `large` 预算相同。代码、文字说明和判断在 Opus 5.5 上以 `xhigh` 推理运行，审查面板和 swarm worker 以 `high` 运行。没有角色运行在 `xhigh` 之上。在审查面板之外，Fable 5.2 只在你为某个任务点名它时、或同一份 brief 的两次 Opus 5.5 运行都未通过检查之后才运行。`medium` 把每个角色降一级，`small` 降两级，两者都花更少的 token。
+默认值和 `large` 预算一样：代码、文字、判断都跑 Opus 5.5，推理强度 `xhigh`；审查面板和 swarm worker 跑 `high`。没有角色超过 `xhigh`。审查面板之外，Fable 5.2 只在两种情况下出场：你为某个任务点名它，或者同一份任务简报 Opus 5.5 跑了两次都没通过检查。`medium` 把每个角色降一级，`small` 降两级，token 都花得更少。
 
-只需覆盖你想调整的配置。规则中未列出的角色使用 skill 的默认值。要恢复某个角色的默认值，删掉对应行即可。重新运行 `/setup-pstack` 时，已自定义的模型会保留。默认值变更后，旧规则仍会沿用原值，直到你再次运行 `/setup-pstack`。它会替换能识别的旧默认值，列出更新项，并保留你的其他选择。要取消无法识别的固定设置，请先删除该角色对应的行或整个规则文件。
+你只改自己在乎的。规则里没写的角色，就用 skill 的默认值。想恢复默认，删掉那个角色那一行。重跑 `/setup-pstack` 时，模型和默认值不同的角色会被保留。默认值变了之后，之前写的规则仍然钉着旧默认值，直到你再跑一次 `/setup-pstack`；那一跑会把认得出的旧默认值换掉、告诉你换了哪些，你的其他选择原样保留。想去掉一个它认不出的固定值，先手动删掉那个角色那一行，或者删掉整个文件。
 
-你可能想知道用 Auto 会怎样。把一个角色设为 `inherit-parent` 或 `auto`，pstack 就会省略子 agent 的 `model` 字段，于是子 agent 继承你的父聊天模型。两个值意思相同，都不是模型 slug。对于面板角色，该值是一个列表，每个条目运行一个子 agent，所以列表长度决定面板大小。Setup 还配置 `swarm workers`，即每个 `/swarm` worker 的默认模型，除非一场比赛为每条臂点名了模型。
+你可能想问：用 Auto 会怎样？把角色设成 `inherit-parent` 或 `auto`，pstack 就不写子 agent 的 `model` 字段，子 agent 直接继承父聊天的模型。两个值意思一样，都不是模型 slug。面板角色的值是一个列表，列表里每一条跑一个子 agent，所以列表多长，面板就多大。setup 还会配 `swarm workers`，即每个 `/swarm` worker 的默认模型——除非某场竞跑为每一路单独点了名。
 
-## 接受验证提议，或者不接受
+## 验证的提议，接受或不接受
 
-在设置末尾，`/setup-pstack` 会在你的项目中寻找证明 app 行为的方法，要么是一个 `verify-*` skill，要么是一个现有 harness。如果两者都没找到，它会提议一次，用 [`/create-verification-skill`](../../skills/create-verification-skill/SKILL.md) 生成一个。
+配置收尾时，`/setup-pstack` 会在你的项目里找能证明 app 行为的办法：一个 `verify-*` skill，或者现成的 harness。两个都没有，它会提议一次，用 [`/create-verification-skill`](../../skills/create-verification-skill/SKILL.md)生成一个。
 
-说好，它就写入 `.cursor/skills/verify-<app>/`，一个项目本地 skill，教 agent 像用户那样驱动你的 app。它会先证明 skill 能用一次，再交给你。说不，设置就继续。你随时可以自己运行 `/create-verification-skill`。[验证并交付](./06-verify-and-ship.md#创建一个项目验证-skill)深入涵盖它。
+答应，它就写出 `.cursor/skills/verify-<app>/`，一个项目本地 skill，教 agent 像用户一样驱动你的 app，交付前先证明它能跑通一次。拒绝，配置就往下走。`/create-verification-skill` 你随时可以自己跑，细节见[验证并交付](./06-verify-and-ship.md#create-a-project-verification-skill)。
 
-如果你刚接触 pstack，说好。一个能检查自己工作的 agent 会一直干到检查通过。一个不能的，会把每个结果都交回给你手动检查。在本指南的一切之中，验证 skill 的回报最大。
+刚接触 pstack 的话，建议答应。能自己检查工作的 agent，会一直干到检查通过为止；不能的，会把每个结果都丢回来让你手动验。整本指南里，验证 skill 的回报最大。
 
-然后 setup 会提议一次，用 [`/create-formal-verification-skill`](../../skills/create-formal-verification-skill/SKILL.md) 生成一个形式化验证 skill，除非项目已经有一个。测试检查有人想到要写的用例。一个形式化验证 skill 在一个声明的范围内，检查你代码的一个关键性质的每种情形，比如「一个 job 永远不会同时运行两次」。当你的代码有并发、重试、状态机或解析器时说好，在那里 bug 代价高昂，而测试很少触及会出问题的情形。否则说不，如果情况变化以后再运行。[验证并交付](./06-verify-and-ship.md#用形式化验证-skill-证明一个性质)涵盖它。
+接着 setup 会再提议一次，用 [`/create-formal-verification-skill`](../../skills/create-formal-verification-skill/SKILL.md)生成一个形式化验证 skill——除非项目里已经有了。测试查的是有人想到要写的用例；形式化验证 skill 查的是你代码的一个关键性质，比如「一个 job 绝不同时跑两次」，在声明的范围内把每种情形都查遍。代码里有并发、重试、状态机或解析器，bug 代价又高、测试又很少覆盖到出事的情形，就答应；否则拒绝，以后情况变了再跑。细节见[验证并交付](./06-verify-and-ship.md#prove-a-property-with-a-formal-verification-skill)。
 
-设置之后，开始一个新聊天。模型规则适用于新会话。
+配置完，开一个新聊天。模型规则对新会话生效。
 
 ## 控制成本
 
-pstack 在子 agent 和审查面板上花额外的 token。那是严谨的代价。要花得更少：
+pstack 会在子 agent 和审查面板上多花 token，这是严谨的代价。想省一点：
 
-- 重跑 `/setup-pstack`，挑选更小的推理预算或更便宜的模型。主聊天用强模型、代码角色用更便宜更快的模型，是个不错的分工。
-- 把一个角色设为 `auto` 或 `inherit-parent`，让它在聊天自己的模型上运行。
-- 缩短面板列表。每个条目运行一个子 agent。
-- 把 `/poteto-mode` 留给需要严谨的工作。一个小而显而易见的编辑不需要。
+- 重跑 `/setup-pstack`，选更小的推理预算或更便宜的模型。主聊天用强模型，写代码的角色用便宜快的模型，是个不错的分工。
+- 把角色设成 `auto` 或 `inherit-parent`，让它跑聊天自己的模型。
+- 缩短面板列表。列表里每一条都要跑一个子 agent。
+- `/poteto-mode` 留给需要严谨的活。一个小而明显的改动用不着它。
 
-## 运行你的第一个任务
+## 跑第一个任务
 
-挑一件真实但小的事，像对同事描述那样描述它：
+挑一件真实但不大的事，像跟同事交代那样描述：
 
 ```text
 /poteto-mode add a --json flag to this command. text output stays byte-identical. verify both.
 ```
 
-看 todo 清单。它的前几项是匹配到的剧本的步骤被复制进来，对于这条提示词是 Feature 剧本。
+留意 todo 清单。前面几项是从匹配到的剧本里抄进来的步骤，这条提示词匹配到的是 Feature 剧本。
 
-从这里你可以输入正常的后续消息。要让 `/poteto-mode` 在整个聊天中保持开启，从 `/` 菜单中用 Option+Enter（Mac）或 Alt+Enter（Windows）而不是 Enter 挑选它。那会让它成为一个 [Custom Mode](https://cursor.com/docs/skills#using-a-skill-as-a-custom-mode)，在你退出之前每一轮都留在上下文中。Custom Mode 在 Agents Window 和 CLI 中可用。普通的 Enter 把 skill 附到一条消息上，随着聊天推进它会淡出。
+之后正常发后续消息就行。想让 `/poteto-mode` 整个聊天都开着，在 `/` 菜单里用 Option+Enter（Mac）或 Alt+Enter（Windows）选中它，而不是直接按 Enter。这样它就成了 [Custom Mode](https://cursor.com/docs/skills#using-a-skill-as-a-custom-mode)，退出之前每一轮都留在上下文里。Custom Mode 在 Agents Window 和 CLI 里可用。直接按 Enter 只是把 skill 附在一条消息上，聊着聊着它就淡出去了。
 
-下一篇：[通过 `/poteto-mode` 路由工作](./02-poteto-mode.md)。
+下一篇：[用 `/poteto-mode` 分派工作](./02-poteto-mode.md)。

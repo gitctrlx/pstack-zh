@@ -1,24 +1,24 @@
 ---
 name: no-comments
-description: "派生 Comment Sicko，修复接受的发现，并为声称的约束提供编码方案。"
+description: "派 Comment Sicko 出场，修掉被接受的发现，并为声称存在的约束提出固化方案。"
 disable-model-invocation: true
 ---
 
 # No comments
 
-派生 Comment Sicko。对接受的发现采取行动。
+派 Comment Sicko 出场，处理它被接受的发现。
 
-尊重 Comment Sicko 的新鲜视角。
+听它的——它看问题的眼光是新鲜的。
 
 ## 范围
 
-使用调用方的文件或 diff。否则使用当前相对于基底分支的 diff，默认 `main`，包括工作树。
+用调用方给的文件或 diff。没给就用当前分支相对基线分支（默认 `main`）的 diff，包括工作区里的改动。
 
 ## 步骤
 
-1. 用 `subagent_type: "comment-sicko"` 派生 `Task`。传递范围。按 **poteto-mode** skill 的 Subagents 小节，为工作挑选每个子 agent 的推理等级。不要重述它的规则。
-2. 检查它的报告和 diff。拒绝应用代码编辑、范围逃逸、受例外保护的删除、误述的 `MUST KILL` 理由，以及把保留的故意代码当作有罪的标记。对我们代码意外之处的重塑标记保持可行动。不要恢复那些注释。一个保留只有在证明它关于我们无法改变的事物时才存活。审计遗漏的范围化 lint 和 TypeScript 抑制。正确性或安全抑制保持可行动的 `MUST KILL`。只用确切例外和范围化证明恢复删除。在接受单薄的 `IMPORTANT` 或 `do not remove` 的 kill 或 keep 之前，追踪它们的符号或对它运行 `/why`。如果一个 kill 含糊，不要恢复。如果一个 keep 被驳倒或仍含糊，删除它。回退并重跑一份被拒绝的报告，点名失败。拒绝第二份，报告它开放，并让 `/no-comments` 失败。
-3. 通过删除死路径、丢弃参数或使用真实 API，直接修复琐碎的接受标记。如果任何修复需要形状，为接受集和周围代码运行一次 `/architect`。停在草图。Architect 定形状。步骤 4 实现。
-4. 在范围内实现最小的根因修复。移除每个点名的变通办法。如果根因在范围外，落地最小的范围内修复并报告其余开放。**principle-fix-root-causes** 和 **principle-redesign-from-first-principles** skill 只指导意图。两者都不授权拓宽围栏或修复围栏外的实例。永远不要外挂症状守卫。
-5. 约束注释说 `do not remove`、`do not change wording` 或 `talk to X before changing`。留下关于我们无法改变事物的保留。提供最便宜的范围内类型、运行时、测试或 CI lint。等待交互批准。无人值守和 eval 需要调用方预批准。如果批准，编码然后删除。否则删除，报告约束开放，并勾勒范围外工作。
-6. 报告删除计数、恢复的注释、重跑、architect 草图、修复、编码提议、编码、未执行的约束和其他开放工作。
+1. 派一个 `subagent_type: "comment-sicko"` 的 `Task`，把范围传给它。每个子 agent 的推理等级按活来选，见 **poteto-mode** skill 的 Subagents 一节。不要复述它的规则。
+2. 看它的报告和 diff。这些要拒绝：改了应用代码的、跑出范围的、删了受例外保护的注释的、`MUST KILL` 理由说错的、把有意保留的代码当罪犯的标记。指出「我们自己的代码有意外之处」的重塑类标记，仍然要处理，不要把那些注释恢复回来。一条「保留」只有在证明它讲的是我们改不了的东西时才成立。还要核查有没有漏掉范围内的 lint 和 TypeScript 抑制。关乎正确性或安全的抑制，仍然是可执行的 `MUST KILL`。恢复删除时，必须有确切的例外依据和范围内的证明。接受一条单薄的 `IMPORTANT` 或 `do not remove` 的 kill/keep 之前，先追踪它的符号，或对它跑 `/why`。kill 拿不准，就不要恢复；keep 被推翻或仍拿不准，就删掉它。报告被拒绝的，回滚后点明失败原因重跑一次。第二次还被拒绝，就把问题报为未决，并让 `/no-comments` 失败。
+3. 被接受的标记里琐碎的，直接修：删死路径、去掉参数、用真正的 API。哪个修复需要先定形状，就为被接受的这一组连同周边代码跑一次 `/architect`，停在草图为止。形状归 architect 定，实现是第 4 步的事。
+4. 在范围内做最小的根因修复。点名的绕路办法一个不留。根因在范围外，就先合入范围内最小的修复，其余报为未决。**principle-fix-root-causes** 和 **principle-redesign-from-first-principles** 两个 skill 只管意图方向，都不授权你拓宽围栏、或去修围栏外的同类问题。永远不要外挂治症状的守卫。
+5. 约束类注释会说 `do not remove`、`do not change wording` 或 `talk to X before changing`。讲我们改不了的东西的，保留。再提出范围内最便宜的固化办法：类型、运行时、测试或 CI lint。等交互批准；无人值守和 eval 需要调用方预先批准。批准了就先固化、再删注释。没批准就删掉注释，把约束报为未决，并勾勒范围外要做的事。
+6. 汇报：删了多少、恢复了哪些注释、重跑情况、architect 草图、做了哪些修复、固化提议、已落地的固化、没被强制执行的约束，以及其他未决事项。

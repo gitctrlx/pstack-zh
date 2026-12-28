@@ -1,103 +1,103 @@
 ---
 name: automate-me
-description: "用于「automate me」、「创建/更新/刷新我的 -mode skill」、「把我的偏好或工作风格变成一个 skill」，或希望 agent 遵循用户的工作方式。通过 create-skill + unslop 起草或修订一个个人 -mode skill，可选地从最近的 transcript 拉取新鲜证据。"
+description: "用于 \"automate me\"、\"create/update/refresh my -mode skill\"、\"turn/capture my preferences or working style into a skill\" 这类说法，或用户想让 agent 照自己的工作方式来时。用 create-skill + unslop 起草或修订一个专属的 -mode skill，必要时从最近的 transcript 里挖新证据。"
 disable-model-invocation: true
 ---
 
 # Automate me
 
-一个引导式流程，把用户的工作惯例变成 agent 会遵循的 skill。输出是一个为他们量身定做的 `-mode` skill（例如 `jay-mode`、`priya-mode`）。
+把用户的工作习惯整理成一个 agent 会照着做的 skill，这就是这套流程。产出是一个为他量身定做的 `-mode` skill（比如 `jay-mode`、`priya-mode`）。
 
-这个 skill 编排另外三个：一个内联挖掘环节（见步骤 1）、Cursor 内置的 `create-skill`（编写）和 **unslop** skill（文字说明纪律）。它把它们排成顺序。它不替代它们。
+这个 skill 串起另外三样东西：内嵌的挖掘环节（见第 1 步）、Cursor 自带的 `create-skill`（负责写），以及 **unslop** skill（管文字质量）。它只负责排顺序，不替代它们。
 
 ## 流程
 
-### 0. 检查已有 skill
+### 0. 先查有没有现成的
 
-递归查找与用户 handle 匹配的 `.cursor/skills/**/*-mode/SKILL.md` 和 `~/.cursor/skills/*-mode/SKILL.md`。Mode skill 可以住在个人分类目录里（`.cursor/skills/<handle>/`），不只在顶层。如果存在，用 `AskQuestion` 确认意图（除非他们已经说了「更新我的 skill」之类）：
+递归找和用户 handle 对得上的 `.cursor/skills/**/*-mode/SKILL.md` 和 `~/.cursor/skills/*-mode/SKILL.md`。mode skill 不一定放在顶层，也可能在个人分类目录里（`.cursor/skills/<handle>/`）。如果已经有一个，用 `AskQuestion` 确认意图（用户已经说了 "update my skill" 之类的话就不用问）：
 
-- 更新已有 skill（重复运行的默认）
-- 从头开始（罕见，做之前先问为什么）
+- 更新现有的（重复跑时默认选这个）
+- 推倒重来（很少见，真要这么做先问为什么）
 
-更新模式改变流程的其余部分：
-- 步骤 1 只挖掘 skill 上次编辑以来的历史（`git log -1 --format=%cI <path>`）。
-- 步骤 2 问什么变了或缺了，而不是从零捕获什么。
-- 步骤 4 原地编辑已有文件。保留用户没有反驳的章节。用新证据修订章节。只为真正新的规则添加新章节。
+选更新的话，后面几步的做法跟着变：
+- 第 1 步只挖上次改这个 skill 之后的记录（`git log -1 --format=%cI <path>`）。
+- 第 2 步问的是什么变了、还缺什么，而不是从零问要收录什么。
+- 第 4 步直接在原文件上改。用户没推翻的章节留着，有新证据的章节改掉，只有真出现新规则才加新章节。
 
-### 1. 挖掘他们的历史
+### 1. 挖过往记录
 
-在 fan out 之前定位活动工作区的 transcript。系统提示词指明了工作区的 `agent-transcripts/` 目录。只用那个路径。不要跨 `~/.cursor/projects/*/` glob。那会跨越工作区边界，读到无关项目的私人聊天。
+并行分发之前，先找到当前工作区的 transcript。系统提示词里写了这个工作区的 `agent-transcripts/` 目录，只用那个路径。不要去 glob `~/.cursor/projects/*/`，那会越过工作区边界，把无关项目的私聊也读进来。
 
-在那个范围内调查最近的 agent 对话，找反复出现的模式。跨历史切片运行多个并行子 agent（例如最近 2-4 周，拆成 3 个切片，让每个都有足够材料）。按 **poteto-mode** skill 的 Subagents 章节，为工作挑选每个子 agent 的推理等级。每个切片挖掘子 agent 读取父级提供的、限定在工作区范围内的路径的 transcript，寻找下面的信号，并返回一份简短的结构化模式列表，附证据指针。默认值得猎取的信号：
+在这个范围内翻最近的 agent 对话，找反复出现的模式。把历史切成几段（比如最近 2-4 周切成 3 段，保证每段材料够多），派多个子 agent 并行去挖。每个子 agent 用什么推理档位，按 **poteto-mode** skill 的 Subagents 一节来定。每个子 agent 读父 agent 给的、工作区范围内的 transcript 路径，找下面这些信号，最后交回一份简短的结构化清单：看到了什么模式，证据在哪。默认值得找的信号：
 
-- 回复偏好（长度、语气、格式、「说简单点」式纠正）
-- 委派习惯（子 agent、模型、专门工作流、并行）
-- 验证姿态（「完成」意味着什么、单元测试 vs 实地复现、评审者）
-- 代码与文字说明纪律（风格、引用的原则、lint/格式化工具）
-- 流程惯例（worktree、提交、PR、评审/合并工具）
-- 元偏好（任务中途修 skill、提议新 skill）
+- 回复偏好（长短、语气、格式，还有 "dumb it down" 这类纠正）
+- 委派习惯（用不用子 agent、选什么模型、有没有专门的工作流、并行程度）
+- 验证标准（什么才算「做完了」、单元测试还是真机复现、要不要评审）
+- 代码和文字纪律（风格、常引的原则、lint/格式化工具）
+- 流程习惯（worktree、提交、PR、评审和合并用的工具）
+- 元偏好（任务做到一半顺手修 skill、提议新 skill）
 
-在提升一个信号前跨切片交叉核对。在 2+ 个切片中看到的模式是高置信的。孤立的信号很弱，通常会被丢弃。
+一个信号先跨段交叉验证，再决定要不要收。在两段以上都出现的，置信度高；只出现一次的很弱，一般直接丢掉。
 
 ### 2. 直接问用户
 
-挖掘会错过尚未出现的意图。用 `AskQuestion` 工具（结构化多选），而不是让用户从零打字。
+有些意图还没在对话里出现过，挖是挖不到的。用 `AskQuestion`（结构化多选）问，别让用户从零打字。
 
-形态：一两个问题，每个 4-6 个选项，类别问题用 `allow_multiple: true`。先宽泛（「哪些领域最重要？」），再对选中的领域跟进具体选项。结构化轮次之后，一个自由形式的聊天问题捕获选项错过的任何东西。
+问法：一到两个问题，每题 4-6 个选项，类别题开 `allow_multiple: true`。先问宽的（「哪些方面最重要？」），再就选中的方面追问具体的。结构化问完之后，再用一个开放式问题兜底，捞选项没覆盖到的。
 
-不要倾倒 20 个问题。
+别一口气甩 20 个问题。
 
-### 3. 聚类发现
+### 3. 把发现归类
 
-把合并的信号分组成章节。常见的有（只用适用的）：
+把挖到的和问到的信号合并，分组归到各章节。常见的章节如下（用得上才用）：
 
-- **回复风格**：长度、语气、格式。
-- **自主性**：多少事不用问就做、MCP 工具使用。
-- **先理解**：在界定或调查一个改动时伸手去拿哪些 skill。
-- **子 agent**：默认、并行、模型对任务、专门工作流。
-- **文字说明 / 代码纪律**：原则、lint 工具、风格指南。
-- **评审与验证**：复现姿态、验证 skill、实地测试工具。
-- **流程**：git worktree、提交、PR、评审/合并工具。
-- **Skill**：skill 编写习惯、先修 skill、提议新 skill。
+- **回复风格**：长短、语气、格式。
+- **自主程度**：多少事可以不问就做、MCP 工具怎么用。
+- **先搞懂再动手**：摸底或排查一个改动时，先拿哪些 skill。
+- **子 agent**：默认用不用、并行程度、什么任务配什么模型、专门的工作流。
+- **文字 / 代码纪律**：原则、lint 工具、风格指南。
+- **评审与验证**：复现的态度、验证用的 skill、真机测试工具。
+- **流程**：git worktree、提交、PR、评审和合并工具。
+- **Skill**：写 skill 的习惯、先修 skill 再干活、提议新 skill。
 
-**poteto-mode** skill 展示了形态。读它看粒度。不要复制它的内容。用户的规则和 poteto-mode 的不一样。
+章节长什么样、粒度多细，看 **poteto-mode** skill。只学它的结构，别抄内容——用户的规则和 poteto-mode 的不是一回事。
 
-### 4. 起草 skill
+### 4. 写初稿
 
-用 Cursor 内置的 `create-skill` skill 来编写这个 skill。放置：
+用 Cursor 自带的 `create-skill` 来写。放哪、怎么写：
 
-- 路径：保留已有 mode skill 的分类。对于新 mode，当仓库已为该 handle 建立个人分类时，用 `.cursor/skills/<handle>/<handle>-mode/SKILL.md`。否则默认项目里的 `.cursor/skills/<handle>-mode/SKILL.md`（或如果用户偏好个人 skill，用 `~/.cursor/skills/<handle>-mode/`）。
-- Handle：用户的名字或选定的标识符。
-- Frontmatter `description`：以他们的名字 + `/<handle>-mode` + 「以他们的风格工作」触发，而不是以「写代码」或「评审 PR」之类的通用关键词触发。
-- Frontmatter 格式：遵循 `create-skill` 的 YAML 规则。把 `description` 保持为一个 YAML 标量。当标点或换行需要时，给它加引号或用 `description: >-` 加缩进的续行。
-- Frontmatter `disable-model-invocation: true` 为默认。只有当用户明确想让他们的 mode 每一轮都应用时才退出。
+- 路径：现有的 mode skill 放在哪个分类就还放哪。新建的话，如果仓库里已经有这个 handle 的个人分类，用 `.cursor/skills/<handle>/<handle>-mode/SKILL.md`；否则默认放项目里的 `.cursor/skills/<handle>-mode/SKILL.md`（用户想要个人 skill 的话放 `~/.cursor/skills/<handle>-mode/`）。
+- Handle：用户的名字，或他自己选的标识。
+- frontmatter 的 `description`：触发词用他的名字 + `/<handle>-mode` + "work in their style"，不要用 "write code"、"review PR" 这种通用词。
+- frontmatter 格式：按 `create-skill` 的 YAML 规则来，`description` 保持单个 YAML 标量；标点或换行不好处理时，加引号，或者用 `description: >-` 加缩进续行。
+- frontmatter 默认带 `disable-model-invocation: true`。只有用户明确说想让这个 mode 每一轮都生效，才去掉。
 
-### 5. 迭代文字说明
+### 5. 打磨文字
 
-把 **unslop** skill 和 `create-skill` 的写作指南应用到每一行。
+每一行都过一遍 **unslop** skill 和 `create-skill` 的写作规范。
 
-把草稿给用户看并接受反馈。预期多次迭代。无情地砍。Mode skill 不是手册。
+把草稿给用户看，听他的反馈。来回改几轮是常态。砍，往死里砍——mode skill 不是使用手册。
 
-### 6. 落地
+### 6. 合入
 
-在 main 之外的 worktree 里工作。提交并开一个 PR。不要直接 push 到 main。
+在 main 拉出的 worktree 里干活，提交、开 PR。不要直接 push 到 main。
 
 ## 护栏
 
-- **不要对一次对话过拟合。** 一个说过一次又在另一次被反驳的偏好是噪声。在把它成文化前要求多个实例。
-- **不要耍聪明。** 重述其他 skill 的内容、发明隐喻、或为 agent 读者写「诗意」的文字说明，是没有收益的成本。保持可操作。
-- **引用，不要内联。** 用户依赖的其他 skill 应以路径引用的形式出现，而不是粘贴的摘录。他们在别处维护的任何原则文档也一样。
-- **保持章节最小。** 只在用户在那里有一条具体的、非默认的规则时才添加章节。「沟通清楚」不是一个章节。「短段落。比较选项时用表格。只在条目真正平行时用要点。」才是。
-- **惯例命名要通用。** 在祈使句里用「用户」或「人」，不要用作者的名字。
-- **不要强求对称。** 如果用户没有值得写下的流程规则，就整个跳过流程章节。
+- **别对单次对话过拟合。** 一个偏好说过一次、另一次又被推翻，那就是噪声。同样的说法出现多次，才值得写成规则。
+- **别耍小聪明。** 复述别的 skill 的内容、编比喻、给 agent 读者写「有文采」的话，都是白花成本。写能直接照着做的。
+- **引用，别内联。** 用户依赖的其他 skill，写路径引用就行，不要把内容粘进来。他在别处维护的原则文档同理。
+- **章节能少则少。** 只有用户在某方面有一条具体、非默认的规则，才给它开一节。「沟通要清楚」不配成节；「短段落。比较选项时用表格。条目真正平行时才用列表。」才配。
+- **称呼写通用。** 祈使句里用「用户」或「人」，不要写作者的名字。
+- **别凑对称。** 用户要是没什么值得写的流程规则，流程这一节整节跳过。
 
 ## 评估
 
-`-mode` skill 是主观产出。`create-skill` 式的测试/迭代基准循环在这里没用。和用户做 vibe 检查：它读起来像他们吗？漏了什么吗？然后交付。
+`-mode` skill 的好坏很主观，`create-skill` 那套测试-迭代的基准循环在这里没用。跟用户对一下感觉：读起来像他吗？漏了什么？然后交付。
 
-只在 skill 的触发准确率在实践中成了问题时，才运行 description 优化循环。
+只有触发准确率在实际使用中真成了问题，才去跑 description 优化循环。
 
-## 何时不用
+## 什么时候别用
 
-- 用户想要一个任务专属的 skill（不是工作惯例）：单独用 `create-skill`，不需要挖掘。
-- 用户想捕获一个窄工作流（例如「我怎么写提交信息」）。那是一个普通 skill，不是 mode skill。
+- 用户要的是某个具体任务的 skill（不是工作习惯）：单独用 `create-skill` 就够，不用挖记录。
+- 用户只想固化一个很窄的工作流（比如「我怎么写提交信息」）。那是普通 skill，不是 mode skill。

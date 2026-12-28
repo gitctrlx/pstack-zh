@@ -1,6 +1,6 @@
-# 值得复制的提示词
+# 可以直接抄的提示词
 
-换上真实的路径、skill 和完成检查。非正式的措辞也可以。
+把里面的路径、skill、完成标准换成你自己的。写得随意点也没关系。
 
 ## 理解
 
@@ -18,7 +18,7 @@
 
 - Bug：`/poteto-mode <symptom>. repro first, then fix and verify.`
 - App 里的 bug：`/poteto-mode repro this with /verify-<app>. if it repros on main, fix it and show me a video as proof.`
-- 有便宜测试的 bug：`/poteto-mode repro <bug> first. if there's a cheap test path, /tdd it. then fix and rerun.`
+- 测试成本低的 bug：`/poteto-mode repro <bug> first. if there's a cheap test path, /tdd it. then fix and rerun.`
 - 功能：`/poteto-mode add <behavior>. <current output> stays byte-identical. verify both.`
 - 重构：`/poteto-mode move <code> into one module, zero behavior change. record the current output first and prove it's unchanged after.`
 - 性能：`/poteto-mode <operation> takes <time> on <fixture>. trace it, fix the measured cause, show me before and after.`
@@ -34,20 +34,20 @@
 
 ## 评审与交付
 
-- `/interrogate the whole branch, but skeptically. don't change anything yet. no nitpicks unless it's a real bug or regression.` 也要读 Dropped 列表。
-- `/no-prose <dir or repo>` 审计面向 agent 的 markdown，把可执行的规则编码进代码和 lint，并用盲测消融修剪其余。
-- `/create-formal-verification-skill prove <property> holds in <module>, even when <steps> interleave or retry.` 在那份代码合并或重构之后：`/maintain-formal-verification-skill`。
+- `/interrogate the whole branch, but skeptically. don't change anything yet. no nitpicks unless it's a real bug or regression.` Dropped 列表也看一遍。
+- `/no-prose <dir or repo>` 审查给 agent 看的 markdown：能落地的规则写进代码和 lint，其余靠盲测消融剪掉。
+- `/create-formal-verification-skill prove <property> holds in <module>, even when <steps> interleave or retry.` 那块代码合并或重构之后，再跑 `/maintain-formal-verification-skill`。
 - `/swarm check every package under <dir> against its check script. one worker per package. one report.`
 - `/poteto-mode open the pr. small ordered commits, evidence in the description.`
-- `/poteto-mode babysit this pr. get it green.` 只看状态：`/poteto-mode check on pr <number>. anything outstanding?`
+- `/poteto-mode babysit this pr. get it green.` 只想问状态：`/poteto-mode check on pr <number>. anything outstanding?`
 - `/poteto-mode land the stack.`
 
-## 离开与回来
+## 走开一阵，回来接上
 
 - `/poteto-mode im going to bed. <goal> in a fresh worktree off <base>. done means <checks>. keep a decision log. don't ask me before committing. /loop until done. if you're truly stuck after a few hours, stop and write up why.`
-- `/show-me-your-work catch me up on what you did last night.` 先读它的 Attention 章节。
-- `/ketchup` 让你追赶上自你上一条消息以来这个聊天，并列出每个等你拍板的事项。
+- `/show-me-your-work catch me up on what you did last night.` 先看它的 Attention 一节。
+- `/ketchup` 帮你补上你上一条消息之后这段对话的进展，并列出所有等你拍板的事。
 - `/poteto-mode full autopilot on this queue. each item is independent.`
 - `/poteto-mode autopilot these changes, but don't merge. i'll land them.`
-- `/reflect capture what we learned so the next run doesn't repeat it.` 只批准会改变未来决策的编辑。
-- `/bro` 用大白话重述上一条回复。
+- `/reflect capture what we learned so the next run doesn't repeat it.` 只批准那些真能改变下次决策的改动。
+- `/bro` 把上一条回复用大白话再说一遍。

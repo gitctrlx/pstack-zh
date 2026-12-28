@@ -1,14 +1,14 @@
 ### Trace 取证
 
-**你负责根据实际产物诊断问题。**
+**诊断归你，从产物出发。**
 
-与 **Runtime forensics** 不同，后者给活进程做插桩。这里捕获已经存在。产物是固定数据集，读它，不要重跑它。工具保持通用：cpuprofile 和 `.json.gz` 用 DevTools 或 trace 解析器，spindump 用文本编辑器，heapsnapshot 用你的 heap 工具。
+和 **Runtime forensics**（运行时取证）不同：那个是给活进程插桩；这里捕获已经现成，产物是一份固定数据集——读它，不要重跑。工具用通用的就行：cpuprofile 和 `.json.gz` 用 DevTools 或 trace 解析器，spindump 用文本编辑器，heapsnapshot 用你的堆分析工具。
 
-1. 识别格式并用正确的工具加载它。在子 agent 中解析大产物（**principle-guard-the-context-window** skill），把提炼后的发现留在主线程。按 Subagents 一节，为每个子 agent 的工作挑选推理等级。
-2. 把原始产物变换成你能查询的形状。把 trace 或 heap 快照倒进 sqlite，每个 sample、frame 或 node 一行。在读之前先到达可查询形状。
-3. 收窄到原因。查询占用最多时间的 frame，并沿调用树走到热路径。对泄漏，沿 retainer 链从泄漏对象跟到 GC root。对 spindump，找出卡在 on-CPU 或被阻塞的线程及其等待原因。
-4. 归因到源码。通过产物自己的符号把热 frame 映射到文件、符号和行。没有源码映射的 frame 还不是诊断。解析符号，或直说产物不携带它们。
-5. 如果你有配对捕获，diff before 和 after 产物来确认。否则，把发现标记为产物支持的最强假设，而不是已确认的原因。
-6. 交回带引用的诊断，除非被要求否则不给修复。原因已知后路由到 Bug fix 或 Perf issue。吞吐检查点保持一行：`throughput checkpoint: n/a, read-only forensics`。
+1. 先认格式，用对工具加载。大产物交给子 agent 解析（**principle-guard-the-context-window** skill），主线程只留提炼后的结论。每个子 agent 的推理档位按 Subagents 一节的规则、照活儿的难度挑。
+2. 把原始产物变成能查的形状：trace 或堆快照倒进 sqlite，一个 sample、frame 或 node 一行。先变成可查询，再开始读。
+3. 收窄到病根。查占用时间最多的 frame，沿调用树走到热路径。查泄漏就沿 retainer 链从泄漏对象追到 GC root。查 spindump 就找卡在 CPU 上或被阻塞的线程，看它在等什么。
+4. 落到源码。用产物自带的符号把热 frame 映射到文件、符号和行号。映射不到源码的 frame 还不算诊断——要么把符号解析出来，要么明说这份产物没带符号。
+5. 有配对捕获就 diff 前后两份来确认。没有，就把结论标为「产物能支持的最强假设」，不要冒充已确认的病根。
+6. 交回一份带出处的诊断；没让修就别修。病根确认后再转 Bug fix 或 Perf issue 剧本。吞吐检查点保持一行：`throughput checkpoint: n/a, read-only forensics`。
 
-**回复：** 产物与格式、提炼后的发现、源码位置、产物路径，以及配对捕获是否确认了它。
+**回复内容：** 产物与格式、提炼后的结论、源码位置、产物路径、配对捕获是否确认了结论。

@@ -1,8 +1,8 @@
-# 通过 `/poteto-mode` 路由工作
+# 用 `/poteto-mode` 分派任务
 
-`/poteto-mode` 是前门。你给它一个目标，它匹配二十二个剧本之一，把该剧本的步骤复制进 todo 列表，并在步骤需要时调用其他 skill。这一页让你了解一个好提示词长什么样，以及你实际需要写多短。
+`/poteto-mode` 是入口。你给它一个目标，它从 22 个剧本里挑一个对上的，把剧本步骤抄进 todo 列表，走到哪一步就调哪一步需要的 skill。这一页讲什么样的提示词算好，以及其实你需要写的有多短。
 
-![一位调度员拉动道岔杠杆，把铁路手摇车上的机器人路由到亮着的门，头顶是一块 /poteto-mode 出发牌，列着 BUG FIX、FEATURE 和 INVESTIGATION。](./images/router.jpg)
+![调度员扳动道岔杆，把手摇轨道车上的机器人分派到亮着灯的闸口；上方是 /poteto-mode 的发车牌，列着 BUG FIX、FEATURE 和 INVESTIGATION。](./images/router.jpg)
 
 ## 你的提示词会经历什么
 
@@ -25,66 +25,66 @@ flowchart TD
     J --> K
 ```
 
-图里展示的是常见路由。还有用于爬升某个指标、诊断运行时症状和捕获的 trace、原型、视觉一致性、编写和评估 skill、自主运行、开 PR、值守 PR 或 stack 到可合并、交付已验证的 stack、以自动驾驶运行 PR 队列或 stack、会话接续、安全暂停、多阶段计划和 worktree 清理的剧本。[剧本目录](../../skills/poteto-mode/playbooks/)有完整集合。
+图里是常见的几条路由。剧本远不止这些：还有刷指标、诊断运行时症状和抓到的 trace、做原型、视觉对齐、写 skill 和评 skill、自主运行、开 PR、值守 PR 或 stack 到可合并、交付验证过的 stack、让 PR 队列或 stack 自动驾驶、接续会话、安全暂停、多阶段计划、清理 worktree。[剧本目录](../../skills/poteto-mode/playbooks/)里有全集。
 
-## 说目标，不说仪式
+## 说目标，别讲排场
 
-你不用写规约。你说哪里坏了或你想要什么，再加上任何你已经知道、能省 agent 时间的东西：
+不用写规格说明。说清哪里坏了、或者你想要什么，再补上你已经知道、能让 agent 少走弯路的信息：
 
 ```text
 /poteto-mode users get two notifications after a retry. repro first, then fix and verify.
 ```
 
-这是一个 Bug fix 提示词。"repro first" 是真实约束，不是客套，剧本会遵守它。看着 todo 列表填满 Bug fix 的步骤。
+这就是一条 Bug fix 提示词。"repro first" 是实打实的约束，不是客套话，剧本会照做。看着 todo 列表被 Bug fix 的步骤填满就行。
 
-## 提示词里放什么
+## 提示词里该放什么
 
-一个有用的提示词至多携带五样东西，每样都装得进一句话：
+一条有用的提示词最多带五样东西，每样一句话就够：
 
-- **目标。** 说哪里坏了，或你想要什么。
-- **完成检查。** 它必须能通过或失败。"Make it better" 和 "work on it for an hour" 不是检查。
-- **你想看到的证据。** 要求真实的命令输出、流程的视频、存储的值，或前后对比的数字。
-- **你已经知道的。** 一个症状、一个复现步骤、一行日志或一个链接，能省 agent 一次搜索。
-- **真实约束。** "repro first"、"don't change any code yet"、"zero behavior change" 和 "let me review before proceeding" 都会改变 agent 的做法。
+- **目标。** 哪里坏了，或者你想要什么。
+- **完成标准。** 必须能判通过或不通过。"Make it better"、"work on it for an hour" 都不算标准。
+- **你想看的证据。** 真实的命令输出、跑通流程的视频、存下来的值，或者改前改后的数字，直接点名要。
+- **你已经知道的。** 一个症状、一步复现、一行日志、一个链接，都能省掉 agent 一轮搜索。
+- **真正的约束。** "repro first"、"don't change any code yet"、"zero behavior change"、"let me review before proceeding"，每一句都会改变 agent 的做法。
 
-这里有一个包含全部五样的提示词：
+一条五样齐全的提示词长这样：
 
 ```text
 /poteto-mode the csv export drops its last row since yesterday's deploy. failing job id is 4812. repro first, then fix. done means the 60k-row fixture exports every row. show me the row counts before and after.
 ```
 
-有两样东西值得省略：
+有两样东西最好别放：
 
-- **怎么做。** 说要达成什么，给 agent 留出空间去找到比你会选的更好的路径。skill 列表同理，见下面的陷阱。
-- **你对成因的理论，一开始先别说。** 一个说出口的猜测会把搜索收窄到你指的地方。先让 agent 复述问题，再分享你的直觉。
+- **怎么做。** 说清要达成什么，给 agent 留出空间，它可能找到比你想的更好的路。skill 清单同理，下面「陷阱」里会讲。
+- **你对成因的猜测，至少一开始别说。** 猜测一出口，搜索范围就被你圈死了。先让 agent 复述问题，再说你的直觉。
 
-对于嘈杂的报告，例如一个长帖子或一个模糊的 bug，把复述作为第一步：
+遇到信息很杂的报告——比如一长串讨论帖，或者一个说不清的 bug——把复述定为第一步：
 
 ```text
 /poteto-mode read this thread. restate the underlying issue in your own words, in plain english. don't change any code yet.
 ```
 
-误读会出现在复述里，在任何代码存在之前。在那里纠正它，花你一条消息，而不是一次错误的修复。只要复述、不要剧本时，运行 [`/in-your-own-words`](../../skills/in-your-own-words/SKILL.md)。它复述 agent 认为你的目标是什么、你在试图解决什么问题。
+理解错了，会先在复述里露馅，这时代码还一行没写。在这一步纠正，代价是一条消息；等修错了，代价是一次返工。如果只要复述、不要剧本，用 [`/in-your-own-words`](../../skills/in-your-own-words/SKILL.md)：它会复述 agent 理解的目标，以及你真正想解决的问题。
 
-当你不确定一个提示词瞄得对不对时，发送前先对它运行 [`/sharpen`](../../skills/sharpen/SKILL.md)：
+拿不准提示词方向对不对，发送前先过一遍 [`/sharpen`](../../skills/sharpen/SKILL.md)：
 
 ```text
 /sharpen write a migration guide for the v2 config format.
 ```
 
-agent 会说一位顶尖专业人士会做而你没要求的事、他们会从什么最原始的材料出发、他们会用的方法与工具，以及除你或 agent 之外什么能表明结果是对的。然后它重写你的提示词，恰好要求那些，更深但不大。重写会要求 agent 对任何实验能定夺的选择做原型，并根据观察推荐一个选项，把产品和偏好选择留给你。它不做任务。读重写，然后发送它，例如用 `/poteto-mode`。
+它会告诉你：顶尖高手会做哪些你没提到的事、他们会从多原始的材料入手、会用什么方法和工具、以及除了你和 agent 之外，还有什么能证明结果是对的。然后它把你的提示词改写成正好要求这些事的样子——更深，但不变大。改写后的提示词会要求 agent：凡是实验能定的选择就先做原型，根据观察结果推荐一个选项；产品和偏好类的选择留给你。它不会直接动手做任务。看完改写，再发出去，比如发给 `/poteto-mode`。
 
-当你说不清自己在追求什么时，先对你自己的描述和文件运行 [`/reframe`](../../skills/reframe/SKILL.md)：
+连自己想要什么都说不清时，先拿你自己的描述和文件跑 [`/reframe`](../../skills/reframe/SKILL.md)：
 
 ```text
 /reframe the settings page saves some fields right away and others only on submit, and people lose edits.
 ```
 
-agent 给出 8 到 12 个专家术语，按每个会多大程度改变你构建的东西排序。每个术语附带你的描述中它命名的部分、一个使用它的真实项目（链接已核查），以及它让你能向 agent 要求什么。它还从 2 或 3 个以其他名字解决了同一问题的相邻领域借用术语，并说明每个类比在哪里断裂。然后它用新词重写你的描述。发送重写，或对它运行 `/sharpen`。
+它会给出 8 到 12 个行家术语，按「对你最终做出来的东西影响有多大」排序。每个术语都附上：它对应你描述里的哪一部分、一个真正在用它的项目（链接核查过）、以及有了这个词你能向 agent 要求什么。它还会从 2、3 个相邻领域借词——那些领域用别的名字解决过同一个问题——并指出每个类比在哪里不成立。最后它用这些新词重写你的描述。把重写发出去，或者再过一遍 `/sharpen`。
 
-## 跟进要短
+## 后续跟进，越短越好
 
-当对话已经携带上下文时，提示词缩到几乎什么都不剩。这些都够了：
+对话里已经有上下文时，提示词可以短到几乎没有。以下这些都够用：
 
 ```text
 /poteto-mode do it
@@ -98,50 +98,50 @@ continue
 keep going until done
 ```
 
-短之所以管用，是因为剧本持有结构，而 Custom Mode 让 `/poteto-mode` 在每一轮都留在上下文里。[设置 pstack](./01-setup.md#运行你的第一个任务)展示如何启动一个。你的话携带意图，skill 携带严谨。
+短之所以管用，是因为结构由剧本撑着，而 Custom Mode 会让 `/poteto-mode` 每一轮都留在上下文里。怎么开一个，见[设置 pstack](./01-setup.md#run-your-first-task)。你负责意图，skill 负责严谨。
 
-## 用 "new task" 切换任务
+## 换任务就说 "new task"
 
-长聊天会积累上一个任务的上下文。当你换主题时，说出来：
+长对话会攒下上一个任务的上下文。换话题时，明说：
 
 ```text
 /poteto-mode new task. figure out why the cache entry survives logout. don't change any code yet.
 ```
 
-"new task" 告诉 `/poteto-mode` 重新匹配，而不是继续之前的剧本。"don't change any code yet" 明确指定该任务采用 Investigation 剧本。没有这两句话，一个进行到一半 Feature 的 mode 往往会把你的问题当作下一个 feature 步骤。
+"new task" 是告诉 `/poteto-mode` 重新匹配剧本，而不是接着上一个走。"don't change any code yet" 把这个任务钉死在 Investigation 上。少了这两句，一个正做到一半 Feature 的 mode，很容易把你的新问题当成 feature 的下一步。
 
-## 给并行工作它自己的机器
+## 并行任务，各给一台机器
 
-如果你在一台电脑上对一个仓库运行多个 agent，它们会争夺工作树、端口和构建输出。最干净的隔离是 [cloud 子 agent](https://cursor.com/docs/subagents#cloud-subagents)。每个子 agent 得到自己的 VM 和分支，所以它能安装依赖、运行你的应用、录制结果视频，而不碰你的机器。在任务前输入 `/in-cloud`，或让父聊天把工作交给 cloud 子 agent。
+多个 agent 在同一台电脑上对着同一个仓库干活，会抢工作区、抢端口、抢构建产物。最干净的隔离是 [cloud 子 agent](https://cursor.com/docs/subagents#cloud-subagents)：每个子 agent 有自己的 VM 和分支，装依赖、跑应用、录结果视频，都不碰你的机器。在任务前加 `/in-cloud`，或者让父对话把活派给 cloud 子 agent。
 
-当工作必须留在本地时，提前要求一个 worktree：
+必须留在本地跑的，就一开始要一个 worktree：
 
 ```text
 /poteto-mode new task. branch off <base> in a fresh worktree, then port the parser change there.
 ```
 
-每个任务在自己的分支和 worktree 里，意味着没有 agent 会踩另一个的文件。worktree 耗磁盘和机器资源，所以一台笔记本同时只能跑几个。[Opening a PR 剧本](../../skills/poteto-mode/playbooks/opening-a-pr.md)对代码变更已经从 worktree 工作，所以大多你只在某个特定 base 或位置重要时才这样说。
+每个任务一个分支、一个 worktree，谁也不会踩谁的文件。代价是磁盘和机器资源，笔记本上同时开不了几个。代码改动方面，[Opening a PR 剧本](../../skills/poteto-mode/playbooks/opening-a-pr.md)本来就在 worktree 里干活，所以通常只有指定 base 或位置时才需要你开口。
 
-worktree 会积累。磁盘紧张时，问：
+worktree 用久了会堆积。磁盘吃紧时，这样问：
 
 ```text
 /poteto-mode what's eating my disk? prune the worktrees that are safe to prune.
 ```
 
-[Worktree cleanup 剧本](../../skills/poteto-mode/playbooks/worktree-cleanup.md)按合并状态、未提交工作和哪些聊天仍触碰它来分类每个 worktree。它只删除证据放行的，并对任何持有未提交工作的暂停等你拍板。
+[Worktree cleanup 剧本](../../skills/poteto-mode/playbooks/worktree-cleanup.md)会按合并状态、有没有未提交的改动、还有哪些对话在用它，给每个 worktree 分类。证据能放行的它才删；凡是带着未提交改动的，停下来等你拍板。
 
-## 让它一直跑
+## 放手让它跑
 
-当你走开时，说清完成意味着什么，然后走：
+要走开时，说清什么叫做完，然后走人：
 
 ```text
 /poteto-mode im stepping away. keep going until the migration check reports zero old callers. log your decisions.
 ```
 
-你稍后审查的工作通过 [`/figure-it-out`](../../skills/figure-it-out/SKILL.md) 路由，它设计运行的阶段并保持一份 [`/show-me-your-work`](../../skills/show-me-your-work/SKILL.md) 决策日志。[在你睡觉时运行工作](./07-overnight.md)涵盖完整的过夜契约。
+事后才验收的活，会走 [`/figure-it-out`](../../skills/figure-it-out/SKILL.md)：它负责规划这次运行的阶段，并维护一份 [`/show-me-your-work`](../../skills/show-me-your-work/SKILL.md) 决策日志。完整的过夜约定见[睡觉时让它干活](./07-overnight.md)。
 
-**陷阱：** 不要在提示词里枚举 skill（"use /architect, then /arena, then /interrogate..."）。剧本已经把它们排好序，手写的序列通常会重排或丢掉剧本会保留的步骤。只在你想覆盖某个具体选择时才点名一个 skill。
+**陷阱：** 别在提示词里罗列 skill（"use /architect, then /arena, then /interrogate..."）。顺序剧本已经排好了，自己手写一串，通常只会把步骤打乱或漏掉。只有想推翻某个具体选择时，才点名 skill。
 
-读 [`poteto-mode`](../../skills/poteto-mode/SKILL.md) 本身了解完整的路由规则。
+完整的路由规则，读 [`poteto-mode`](../../skills/poteto-mode/SKILL.md) 本身。
 
-下一篇：[理解代码](./03-understand.md)。
+下一篇：[读懂代码](./03-understand.md)。

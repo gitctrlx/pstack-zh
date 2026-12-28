@@ -1,8 +1,8 @@
 ### Autopilot-stack
 
-运行 Autopilot-full 剧本，但不要合并。
+照 Autopilot-full 剧本跑，但不合入。
 
-1. **代替第 5 步，停在已验证。** 当每个 PR 在其当前 head 上已验证且全绿时停下，然后把 PR 交给操作者。交接之后，没有操作者的许可谁都不许 push。每个循环 tick 的提示词都点名这个文件，所以每个 tick 都能看到不合并的规则。
-2. **只有当一个 PR 建立在另一个 PR 之上时才叠放它。** 这是第 3 步的唯一例外。按照 `playbooks/opening-a-pr.md`，把 PR 基于另一个 PR 的分支而不是 trunk。代替第 2 步的 rebase 到 trunk，每个 PR rebase 到其父 PR 的分支，栈根 rebase 到 trunk。下方 PR 出现新 head 会重新叠放它上面的 PR，而一个 `git patch-id` 在重新叠放后保持不变的 PR 保留其结论。
+1. **第 5 步改成停在「已验证」。** 每个 PR 都在当前 head 上验证通过、全绿，就停下，把 PR 交给操作者。交接之后，没有操作者点头，谁都不许 push。每轮循环的 tick 提示词都点名这个文件，所以每个 tick 都能看到这条不合入的规矩。
+2. **只有叠在别的 PR 上时才叠。** 这是第 3 步的唯一例外。按 `playbooks/opening-a-pr.md`，PR 的 base 用它所依赖的那个 PR 的分支，不用 trunk。第 2 步里 rebase 到 trunk 也相应改掉：每个 PR rebase 到父 PR 的分支，栈底那个 rebase 到 trunk。下面的 PR 有了新 head，上面叠着的 PR 就要重新 restack；restack 前后 `git patch-id` 没变的 PR，结论保留。
 
-**回复：** 列出每个 PR 及其结论，代替已合并的内容。
+**回复：** 逐个列出 PR 和各自的结论，不报合入情况。

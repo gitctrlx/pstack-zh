@@ -1,16 +1,16 @@
 # 渲染图表
 
-在仓库外一次性安装 npm 包 `pele@1.9.0`。用 Pele 渲染你展示的每个 `.mmd` 文件，并把每个 SVG 写在它的 `.mmd` 文件旁边、同名。把每个 SVG 给操作者。见 [Pele API](https://pele.run/api)。给 `render` 传入 `{ limit: 1_000_000, outputLimit: 8_000_000, maxEdges: 10_000 }`，因为 Pele 的默认值对 500 状态图表太小。当 Pele 抛出 `PeleError` 时，给操作者看 Mermaid 文本和错误。
+先在仓库外装一次 npm 包 `pele@1.9.0`。凡是要展示的 `.mmd` 文件，都用 Pele 渲染，生成的 SVG 放在同目录下，与 `.mmd` 同名。每个 SVG 都要交给操作者。用法见 [Pele API](https://pele.run/api)。调用 `render` 时传入 `{ limit: 1_000_000, outputLimit: 8_000_000, maxEdges: 10_000 }`——Pele 的默认值太小，撑不起 500 个状态的图。Pele 抛 `PeleError` 时，把 Mermaid 文本和错误一起给操作者看。
 
 ## 颜色
 
-Pele 忽略 Mermaid 的 `theme` 和 `themeVariables`。在 `.pele` 上设置 `--pele-*` CSS 变量，如 [Pele 主题参考](https://pele.run/theming)所列。
+Pele 不认 Mermaid 的 `theme` 和 `themeVariables`。配色按 [Pele 主题参考](https://pele.run/theming)列出的方式，在 `.pele` 上设置 `--pele-*` CSS 变量。
 
-对于 TLA+ `stateDiagram-v2` 图表，每个状态得到其组颜色类，例如 `class sN teal`。坏状态得到 `breaks` 或 `mayBreak`，最短 bug 路径得到 `bugPath`，被 `PROPERTY` 反例永远重复的状态得到 `repeats`。只有 `breaks` 和 `mayBreak` 在 `.mmd` 文件中有 `classDef` 行。
+TLA+ 的 `stateDiagram-v2` 图里，每个状态都带上所属分组的颜色 class，比如 `class sN teal`。坏状态标 `breaks` 或 `mayBreak`，最短 bug 路径标 `bugPath`，在 `PROPERTY` 反例中无限重复的状态标 `repeats`。`.mmd` 里只有 `breaks` 和 `mayBreak` 有对应的 `classDef` 行。
 
-对于 Lean 4 `flowchart TD` 图表，`lemmas.mmd` 和 `proof.mmd` 为 `target`、`goalRoot`、`subRoot`、`termRoot`、`closed`、`sorry`、`error`、`open`、`axiom`、`native`、`restsOn`、`doubtPath`、`folded`、`stub` 和 `note` 发出 `classDef` 和 `class` 行。流程图节点渲染为 `rect`、`polygon` 或 `circle`，所以下面的 CSS 规则匹配全部三种。
+Lean 4 的 `flowchart TD` 图里，`lemmas.mmd` 和 `proof.mmd` 会为 `target`、`goalRoot`、`subRoot`、`termRoot`、`closed`、`sorry`、`error`、`open`、`axiom`、`native`、`restsOn`、`doubtPath`、`folded`、`stub` 和 `note` 输出 `classDef` 和 `class` 行。流程图节点可能渲染成 `rect`、`polygon` 或 `circle`，所以下面的 CSS 规则三种都覆盖。
 
-Pele 把 `classDef` 颜色写成内联 `style` 属性，优先于普通 CSS 规则。下面的标记规则使用 `!important`，让深色模式覆盖那些内联颜色，并排在组颜色之后，让标记显示在它们之上。把这个 `<style>` 块放在根 `<svg>` 元素内的最前面，让 SVG 是有效的 XML 并跟随查看者的浅色或深色主题。
+Pele 会把 `classDef` 的颜色写成内联 `style` 属性，优先级高于普通 CSS 规则。下面的标记规则都加了 `!important`，这样深色模式才能盖掉内联颜色；它们排在分组颜色之后，标记也就压在分组颜色上面显示。把这段 `<style>` 放在根 `<svg>` 元素内部的最前面，SVG 才是合法的 XML，也才能跟随查看者的浅色或深色主题。
 
 ```css
 .pele {

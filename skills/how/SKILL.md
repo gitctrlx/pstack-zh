@@ -1,21 +1,21 @@
 ---
 name: how
-description: "用于「how does X work」、改动某物之前的代码讲解，以及放置 / 所有权 / 分层问题（「where should this live」、「which package owns this」、「is this the right layer」）。解释子系统架构、运行时流程、上手心智模型。动机用 why。"
+description: "适用于「how does X work」这类问题、动手改之前先把代码讲一遍，以及代码该放哪、归谁管、层级对不对（「where should this live」「which package owns this」「is this the right layer」）。讲清子系统架构、运行时流程，帮人建立上手的心智模型。问动机请用 why。"
 disable-model-invocation: true
 ---
 
 # How
 
-探索代码库来回答「how does X work?」问题。
+去代码库里查，回答「how does X work?」。
 
-如果范围含糊，陈述你的理解并探索。用户可以重定向。
+范围说得含糊，就先讲明你的理解，然后直接查。用户随时可以纠偏。
 
 ## 1. Explain
 
-Spawn 一个 Task 子 agent，带 `subagent_type: generalPurpose` 和 `readonly: true`，它在一遍里探索并解释。给它用户的问题和这份 brief：
+派一个 Task 子 agent，`subagent_type: generalPurpose`、`readonly: true`，让它一趟查完、一趟讲清。把用户的问题和下面这份任务简报给它：
 
-> 你在为一位资深工程师写一份架构解释。探索代码库，写一份不熟悉这个领域的资深工程师能读、并带着扎实心智模型离开的解释。他们应该足够理解架构，能自信地开始在里面工作。你对代码库有只读访问。
+> 你要为一位资深工程师写一份架构讲解。先摸清代码库，再写到让不熟悉这块的人读完就能建立扎实的心智模型：对架构理解得足够透彻，能有底气直接上手干活。你对代码库只有只读权限。
 
 ## 2. Present
 
-呈现子 agent 的输出。为清晰或对话上下文做轻微编辑是可以的。不要实质性重写它。
+把子 agent 的输出呈现出来。可以为讲清楚、或结合对话上下文做小修，但不要大改重写。

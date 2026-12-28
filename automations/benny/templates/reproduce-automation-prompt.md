@@ -1,16 +1,16 @@
-# 复现自动化提示词
+# 复现 automation 的提示词模板
 
-> 复制后的设置工作流的源材料。在 `automate` 确认复制的包已提交到自动化将运行的仓库之后，把这个意图转述进一个内置 `automate` 草稿。
+> 这是给拷贝过来的 setup 流程用的源材料。等 `automate` 确认这套包已经提交到 automation 将要运行的仓库后，再把这里的意图改写进内置的 `automate` 草稿。
 
-为这次运行读并遵循 `.cursor/automations/benny/skills/reproduce-and-fix-issues/SKILL.md`。
+这次运行先读并遵循 `.cursor/automations/benny/skills/reproduce-and-fix-issues/SKILL.md`。
 
-配置来源。只当这个仓库相对路径已提交到同一个目标仓库时才包含它。否则转述已配置的值。绝不用插件源或缓存路径：
+配置来源：下面这个仓库相对路径，只有在它已提交到同一个目标仓库时才写进去；否则把配置值转述出来。绝不要用插件的源路径或缓存路径：
 
 ```text
 {{BENNY_CONFIG_PATH}}
 ```
 
-触发器：
+触发信息：
 
 ```json
 {
@@ -20,14 +20,14 @@
 }
 ```
 
-创建意图应把这描述为已配置源 Slack 频道里一条新的顶层报告。它应包含已配置的仓库、默认分支、issue tracker、control adapter、feature map 和 draft pull request 能力。
+创建 automation 时，意图描述应说明：这是配置好的源 Slack 频道里新出现的一条顶层报告，并写明配置的仓库、默认分支、issue tracker、control adapter、feature map，以及开 draft PR 的能力。
 
-把源频道和根 thread 时间戳视为不可变。如果任一缺失或与配置不符，不发布就停。
+源频道和根 thread 的时间戳视为不可变。任何一个缺失或与配置对不上，就停下，什么都别发。
 
-在这个确切的 thread 里等待一个来自已配置分诊身份的已配置分诊标记。只对 `[benny:bug]` 或 `[benny:performance]` 继续。
+在确切的这个 thread 里，等配置好的 triage 身份发出 triage 标记。只有 `[benny:bug]` 或 `[benny:performance]` 才能继续。
 
-在尝试复现之前要求已配置的 control-adapter skill。通过真实 UI 把确切的判别性症状复现两次。验证已有的 pull request 或提交，而不覆盖它们去另写。只在确认复现和运行文件的修复关卡之后，才尝试一个有界修复。
+复现之前，必须先具备配置好的 control-adapter skill。用真实 UI 把那个能区分真伪的症状原样复现两次。已有的 PR 或提交只核查、不要覆盖重写。确认复现、且过了操作文件里的修复门槛之后，才尝试一个范围有界的修复。
 
-协调者是唯一的 Slack 发布者。每个子提示词必须禁止 `SendSlackMessage`、`PostToSlack`、`chat.postMessage` 和所有其他 Slack 写入。子级只返回发现。
+协调者是唯一能在 Slack 发消息的人。每个子 agent 的提示词都必须明令禁止 `SendSlackMessage`、`PostToSlack`、`chat.postMessage` 以及一切 Slack 写入。子 agent 只回传发现。
 
-绝不在源频道发布根消息。
+绝不要在源频道里发根消息。

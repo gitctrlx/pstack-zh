@@ -1,9 +1,9 @@
 ---
 name: principle-exhaust-the-design-space
-description: "当面对代码库里没有先例的新颖 UI 交互或架构决策时应用。先做出 2-3 个相互竞争的原型并排比较，再做决定。"
+description: "碰上代码库里没有先例的新交互或架构决策时用。先做 2-3 个互相竞争的原型，并排比较，再拍板。"
 disable-model-invocation: true
 ---
 
-# 穷尽设计空间
+# Exhaust the Design Space（把设计空间探到底）
 
-如果产品设计的好坏取决于用户的实际感受，单靠逻辑难以判断，这条原则也适用。
+产品设计决策也一样：体验好坏靠手感，不靠逻辑推导。

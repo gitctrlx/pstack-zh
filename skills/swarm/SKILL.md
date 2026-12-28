@@ -1,6 +1,6 @@
 ---
 name: swarm
-description: "并行启动 N 个 worker，收集完所有结果后汇总成一份报告。用于 /swarm、'swarm this'，或并行覆盖、竞赛、gauntlet 和探索。"
+description: "并行分发 N 个 worker，等它们全部跑完，汇总成一份报告。/swarm、'swarm this'，或并行覆盖、同题竞速、gauntlet、探索类任务时用。"
 disable-model-invocation: true
 ---
 
@@ -8,34 +8,34 @@ disable-model-invocation: true
 
 ## 开始
 
-开始前先建一份待办清单，每个阶段一个条目。
+启动任何 worker 之前，先开一个 todolist，每个阶段一条：
 
 1. Frame
 2. Fan out
 3. Aggregate
 4. Report
 
-## 阶段 A：Frame
+## 阶段 A：Frame（定框架）
 
-1. 陈述完成谓词，以及 swarm 必须返回的产物或报告。
-2. 选择形状。划分为切片、让 N 个 worker 在相同简报上竞赛，或两者混合。对于竞赛或混合形状，在派生之前声明 `first pass`、`rank all` 或 `best-of`。
-3. 从 `~/.cursor/rules/pstack-models.mdc` 的 `swarm workers` 行选择 worker 模型。如果规则或那一行缺失，用 `claude-opus-5-5-high-fast`。对于 `auto` 或 `inherit-parent`，省略 `model`，让 worker 在父模型上运行。如果 Task 工具拒绝一个 slug，用默认并说明。如果它拒绝默认，用其错误消息里同族最接近的有效 slug。对于模型竞赛，预先点名每条臂的模型。按 **poteto-mode** skill 的 Subagents 一节，为工作选择每个子 agent 的推理级别。
-4. 当 worker 要写时，给每个 worker 它自己的可写输出。当 worker 验证或测量提交时，每个简报点名确切的 SHA。测量简报还点名方法（样本数、一个样本是什么、顺序）。worker 把两者都记录在它的结果里。
+1. 说清完成标准，以及 swarm 必须交回的产物或报告。
+2. 定形态：切成几片分工、N 个 worker 拿同一份任务简报竞速、或两者混合。竞速或混合形态，派发前先声明选拔规则：`first pass`、`rank all` 还是 `best-of`。
+3. worker 模型从 `~/.cursor/rules/pstack-models.mdc` 的 `swarm workers` 那一行取。规则文件或那一行不存在，就用 `claude-opus-5-5-high-fast`。写的是 `auto` 或 `inherit-parent`，就省略 `model`，让 worker 跟父级用同一个模型。Task 工具拒绝某个 slug，就用默认值并说明；连默认值都拒绝，就从它的报错信息里挑同族最接近的合法 slug。模型竞速时，提前报出每一路用的模型。每个子 agent 的推理档位按 **poteto-mode** skill 的 Subagents 一节、照活儿的难度选。
+4. worker 需要写文件时，每人一份自己独占的输出。worker 要验证或测量提交时，每份任务简报写明确切的 SHA。测量类简报还要写明方法（样本数、一个样本指什么、顺序），worker 把这两样都记进结果。
 
-## 阶段 B：Fan out
+## 阶段 B：Fan out（并行分发）
 
-在一则消息里派生全部 N 个 worker，带 `subagent_type: generalPurpose`、`environment: "cloud"`、`run_in_background: true` 和第 3 步的模型，对 `auto` 或 `inherit-parent` 则不设置。只在 worker 需要访问用户电脑上的东西时用 `environment: "local"`。
+N 个 worker 在同一条消息里全部派发：`subagent_type: generalPurpose`、`environment: "cloud"`、`run_in_background: true`，模型用第 3 步选的（`auto` 或 `inherit-parent` 就不设）。只有 worker 需要访问用户电脑上的东西时，才用 `environment: "local"`。
 
-当 worker 必须从一个非默认的已推送分支开始时，传 `cloud_base_branch`。
+worker 必须从某个非默认的已推送分支起步时，传 `cloud_base_branch`。
 
-每个简报都自成一体。包含目标、范围、确切的切片或竞赛臂、如何验证、报告什么。报告用 `PASS`、`ISSUES` 或 `BLOCKED` 附证据。一个能证明缺陷的 worker 报告 `ISSUES` 并列出它能证明的每个问题，不只是第一个。
+每份任务简报都要能独立看懂：目标、范围、确切的分片或竞速路数、怎么验证、汇报什么。汇报用 `PASS`、`ISSUES` 或 `BLOCKED`，附证据。能证明缺陷的 worker 报 `ISSUES`，并列出它能证明的全部问题，不只是第一个。
 
-如果一个 worker 掉队，以 N-1 继续并注明。
+有 worker 掉队，就用 N-1 继续，并注明。
 
-## 阶段 C：Aggregate
+## 阶段 C：Aggregate（汇总）
 
-读终局结果。丢弃一个没有记录其简报所点名的 SHA 和方法的结果，并重新派生那个 worker 一次。第二次仍缺失后，记录一个缺口。缺口不算通过。对于覆盖，每个必需的切片都需要一个结果。对于竞赛，应用预先声明的选择规则。用 first pass、rank all 或 best-of。不要粘贴 worker 的原始倾倒。
+读所有终局结果。结果里没记简报要求的 SHA 和方法的，作废，那个 worker 重派一次。第二次还缺，就记为缺口。缺口不算通过。覆盖类任务，每个必需分片都得有结果。竞速类按事先声明的选拔规则裁定：first pass、rank all 或 best-of。不要把 worker 的原始输出整段贴出来。
 
-## 阶段 D：Report
+## 阶段 D：Report（汇报）
 
-返回一份合并的聊天内报告，带结果表、问题单行、缺口或掉队，以及使用时的竞赛规则。
+在聊天里返回一份合并报告：结果表、问题一句话清单、缺口或掉队情况，用了竞速规则的话一并写明。

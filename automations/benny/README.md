@@ -1,14 +1,14 @@
 # benny
 
-benny 给你两个用于 slack issue 报告的 cursor automation。一个对每个报告做 triage。另一个复现确认的 bug，并可能准备一个小的草稿修复。
+benny 给你两条处理 Slack issue 报告的 Cursor automation：一条给每份报告做 triage（分类定级），另一条复现已确认的 bug，必要时准备一个小的修复草稿。
 
-这个目录中的文件是休眠的设置和 automation 来源。它们不作为斜杠 skill 出现。
+这个目录里的文件是待命状态的 setup 与 automation 源文件，不会以斜杠 skill 的形式出现。
 
-## 设置它
+## 安装
 
-1. 让 cursor 指向 [`FOR_AGENTS.md`](./FOR_AGENTS.md) 并指出目标仓库。
-2. 让设置把整个目录合并进目标的 `.cursor/automations/benny/`。它必须保留仅目标有的文件，并审查冲突而不是覆盖本地编辑。
-3. 让设置在目标仓库的 `.cursor/settings.json` 中启用 pstack 以共享依赖：
+1. 让 Cursor 读 [`FOR_AGENTS.md`](./FOR_AGENTS.md)，并告诉它目标仓库。
+2. 让 setup 把整个目录合并到目标仓库的 `.cursor/automations/benny/`。目标仓库独有的文件必须保留；有冲突先逐个审查，不要覆盖本地改动。
+3. 让 setup 在目标仓库的 `.cursor/settings.json` 里启用 pstack，共享依赖：
 
 ```json
 {
@@ -18,6 +18,6 @@ benny 给你两个用于 slack issue 报告的 cursor automation。一个对每�
 }
 ```
 
-4. 把用户拥有的配置保留在复制的包之外，例如在 `.cursor/benny/` 中。改编 [`configuration.example.yaml`](./templates/configuration.example.yaml) 和 [`feature-map.example.md`](./skills/reproduce-and-fix-issues/references/feature-map.example.md)。
-5. 在启用任一 automation 之前，提交 `.cursor/settings.json`、`.cursor/automations/benny/` 和任何无 secret 的配置。
-6. 审查每个新 automation 草稿或在编辑器中更新现有 automation。然后发送一个无害的测试报告，并验证每个源频道帖子都留在原始帖子中。
+4. 你自己的配置放在拷贝进来的包之外，比如 `.cursor/benny/`。参考 [`configuration.example.yaml`](./templates/configuration.example.yaml) 和 [`feature-map.example.md`](./skills/reproduce-and-fix-issues/references/feature-map.example.md) 改。
+5. 启用任何一条 automation 之前，先把 `.cursor/settings.json`、`.cursor/automations/benny/` 以及所有不含 secret 的配置提交掉。
+6. 逐条审查新建的 automation 草稿，或在编辑器里更新已有的。然后发一份无害的测试报告，确认源频道里的每条回复都留在原来的 thread 里。
